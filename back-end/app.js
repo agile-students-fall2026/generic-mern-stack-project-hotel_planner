@@ -396,7 +396,8 @@ app.get('/api/hotels/search', async (req, res) => {
   if (apiKey) {
     res.set('Cache-Control', 'no-store');
     try {
-      const hotels = await searchGoogleHotels(apiKey, query);
+      const photoKey = process.env.GOOGLE_PICTURE_API?.trim();
+      const hotels = await searchGoogleHotels(apiKey, query, photoKey);
       return res.json({ hotels });
     } catch (error) {
       return sendGooglePlacesError(res, error);
