@@ -7,16 +7,16 @@ const cityQueries = new Map([
 export const googleHotelPrefix = 'google-';
 export const hotelSearchLimit = 5;
 
-async function requestPlaceData(apiKey, path, fields, body) {
+async function requestPlaceData(apiKey, path, fields, body, signal = AbortSignal.timeout(8000)) {
   const response = await fetch(`https://places.googleapis.com/v1/${path}`, {
     method: body ? 'POST' : 'GET',
     headers: {
       'Content-Type': 'application/json',
       'X-Goog-Api-Key': apiKey,
-      'X-Goog-FieldMask': fields.join(','),
+      ...(fields && { 'X-Goog-FieldMask': fields.join(',') }),
     },
     body: JSON.stringify(body),
-    signal: AbortSignal.timeout(8000),
+    signal,
   });
 
   if (!response.ok) {
@@ -65,4 +65,32 @@ export async function getGoogleHotel(apiKey, placeId) {
     [...placeFields, 'googleMapsUri'],
   );
   return { ...toHotel(place), googleMapsUri: place.googleMapsUri };
+}
+
+export async function getGoogleHotelPhoto(photoKey, placeId) {
+  const signal = AbortSignal.timeout(3000);
+  const { photos } = await requestPlaceData(
+    photoKey,
+    `places/${encodeURIComponent(placeId)}`,
+    ['photos'],
+    undefined,
+    signal,
+  );
+  const photo = photos?.[0];
+  if (!photo?.name) return null;
+
+  const { photoUri } = await requestPlaceData(
+    photoKey,
+    `${photo.name}/media?maxWidthPx=640&skipHttpRedirect=true`,
+    undefined,
+    undefined,
+    signal,
+  );
+  if (!photoUri) return null;
+
+  return {
+    url: photoUri,
+    authorAttributions: photo.authorAttributions ?? [],
+    googleMapsUri: photo.googleMapsUri,
+  };
 }
