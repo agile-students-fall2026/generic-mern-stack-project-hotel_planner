@@ -38,7 +38,7 @@ function toHotel(place) {
   };
 }
 
-export async function searchGoogleHotels(apiKey, query) {
+export async function searchGoogleHotels(apiKey, query, photoKey) {
   const { places = [] } = await requestPlaceData(
     apiKey,
     'places:searchText',
@@ -51,11 +51,19 @@ export async function searchGoogleHotels(apiKey, query) {
     },
   );
 
-  return places
+  const hotels = places
     .filter((place) => place.id && place.displayName?.text &&
       (place.types?.includes('lodging') || place.types?.includes('hotel')))
     .slice(0, hotelSearchLimit)
     .map(toHotel);
+
+  if (!photoKey) return hotels;
+
+  return Promise.all(hotels.map(async (hotel) => ({
+    ...hotel,
+    photo: await getGoogleHotelPhoto(photoKey, hotel.id.slice(googleHotelPrefix.length))
+      .catch(() => null),
+  })));
 }
 
 export async function getGoogleHotel(apiKey, placeId) {
