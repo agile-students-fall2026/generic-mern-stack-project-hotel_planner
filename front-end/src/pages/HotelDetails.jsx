@@ -1,12 +1,15 @@
 import { useEffect, useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useLocation, useOutletContext, useParams } from "react-router-dom";
 import { useSaved } from "../shared_content/SavedContent";
 import { useCurBookings } from "../shared_content/SavedCurrentBookings";
 import GoogleMapsAttribution from "../components/GoogleMapsAttribution";
+import GoogleHotelPhoto from "../components/GoogleHotelPhoto";
 import "./HotelDetails.css";
 
 function HotelDetails() {
   const { id } = useParams();
+  const { state } = useLocation();
+  const { searchPhoto } = useOutletContext();
 
   const [result, setResult] = useState(null);
 
@@ -64,12 +67,14 @@ function HotelDetails() {
   }
 
   if (hotel.source === "google") {
+    const photo = state?.photoFromSearch && searchPhoto?.hotelId === id ? searchPhoto.photo : null;
     return (
       <main className="hotel-details-page">
         <header className="hotel-details-header">
           <Link to="/" className="hotel-back">← Back</Link>
           <h1>Hotel Details</h1>
         </header>
+        <GoogleHotelPhoto photo={photo} hotelName={hotel.name} />
         <section className="hotel-information">
           <h2>{hotel.name}</h2>
           {hotel.location && <p className="hotel-location">{hotel.location}</p>}

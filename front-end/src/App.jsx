@@ -1,3 +1,4 @@
+import { useState } from "react";
 import {
   BrowserRouter,
   Routes,
@@ -21,6 +22,11 @@ import Profile from "./pages/Profile";
 import ProtectedRoute from "./components/ProtectedRoute";
 
 const hideNavOn = ["/signin", "/signup", "/forgot-password", "/reset-password"];
+
+function HotelPhotoOutlet() {
+  const [searchPhoto, setSearchPhoto] = useState(null);
+  return <Outlet context={{ searchPhoto, setSearchPhoto }} />;
+}
 
 const HomeIcon = () => (
   <svg
@@ -83,7 +89,7 @@ function AppContent() {
               <ProtectedRoute>
                 <SavedContent>
                   <SavedCurrentBooking>
-                    <Outlet />
+                    <HotelPhotoOutlet />
                   </SavedCurrentBooking>
                 </SavedContent>
               </ProtectedRoute>

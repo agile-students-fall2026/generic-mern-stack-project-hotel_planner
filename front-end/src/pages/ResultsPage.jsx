@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
-import { Link, useSearchParams } from "react-router-dom";
+import { Link, useOutletContext, useSearchParams } from "react-router-dom";
 import HotelDetails from "../components/HotelDetails";
 import GoogleMapsAttribution from "../components/GoogleMapsAttribution";
+import GoogleHotelPhoto from "../components/GoogleHotelPhoto";
 import "./Home&ResultsPage.css";
 
 
@@ -9,6 +10,7 @@ import "./Home&ResultsPage.css";
 // this updat will make us to stay at home page afte clicking search while search results wil pop up
 
 export function HotelSearchResults({ query }) {
+  const { setSearchPhoto } = useOutletContext();
   const [hotels, setHotels] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -58,10 +60,15 @@ export function HotelSearchResults({ query }) {
           <ul>
             {hotels.map((hotel) => (
               <li key={hotel.id}>
-                <Link to={`/hotel/${encodeURIComponent(hotel.id)}`}>
+                <Link
+                  to={`/hotel/${encodeURIComponent(hotel.id)}`}
+                  state={{ photoFromSearch: true }}
+                  onClick={() => setSearchPhoto({ hotelId: hotel.id, photo: hotel.photo })}
+                >
                   <strong>{hotel.name}</strong>
                   {hotel.location && <span>{hotel.location}</span>}
                 </Link>
+                <GoogleHotelPhoto photo={hotel.photo} hotelName={hotel.name} />
               </li>
             ))}
           </ul>
