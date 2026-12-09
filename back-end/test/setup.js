@@ -6,8 +6,6 @@ import { MongoMemoryReplSet } from 'mongodb-memory-server';
 import User from '../models/users.js';
 import initialUsers from '../mockData/users.js';
 
-delete process.env.GOOGLE_PLACES_API_KEY;
-
 let mongoServer;
 
 export const mochaHooks = {
@@ -31,6 +29,8 @@ export const mochaHooks = {
         passwordHash: await bcrypt.hash(u.password, 10),
       });
     }
+    process.env.NODE_ENV = 'test';
+    delete process.env.GOOGLE_PLACES_API_KEY;
   },
 
   async afterAll() {
