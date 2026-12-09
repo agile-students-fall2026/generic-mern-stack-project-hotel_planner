@@ -12,7 +12,12 @@ const app = express(); // instantiate an Express object
 import initialSearchHotels from './mockData/hotelList.js';
 import StayedHotel from './models/stayedHotels.js';
 import hotelList from './mockData/hotelList.js';
-import { getGoogleHotel, googleHotelPrefix, hotelSearchLimit, searchGoogleHotels } from './src/googlePlaces.js';
+import {
+  getGoogleHotel,
+  googleHotelPrefix,
+  hotelSearchLimit,
+  searchGoogleHotels,
+} from './src/googlePlaces.js';
 
 import { body, param } from 'express-validator';
 import SavedHotel from './models/savedHotels.js';
@@ -47,10 +52,7 @@ const authenticateUser = async (req, res, next) => {
 
     const user = await User.findById(decoded.userId);
 
-    if (
-      !user ||
-      (user.tokenVersion ?? 0) !== decoded.tokenVersion
-    ) {
+    if (!user || (user.tokenVersion ?? 0) !== decoded.tokenVersion) {
       return res.status(401).json({ error: 'Not authenticated' });
     }
 
@@ -136,7 +138,6 @@ app.post('/api/auth/login', async (req, res) => {
       });
     }
 
-    
     const token = jwt.sign(
       {
         userId: user._id.toString(),
@@ -144,10 +145,9 @@ app.post('/api/auth/login', async (req, res) => {
         email: user.email,
         tokenVersion: user.tokenVersion ?? 0,
       },
-    process.env.JWT_SECRET,
-    { expiresIn: '1d' },
-  );
-
+      process.env.JWT_SECRET,
+      { expiresIn: '1d' },
+    );
 
     res.cookie('token', token, {
       httpOnly: true,
@@ -206,11 +206,16 @@ app.get('/api/saved', authenticateUser, async (req, res) => {
   }
 });
 
-app.post(//add a hotel
+app.post(
+  //add a hotel
   '/api/saved',
   authenticateUser,
   body('id').notEmpty().withMessage('hotel must have an id and name'),
-  body('name').isString().trim().notEmpty().withMessage('hotel must have an id and name'),
+  body('name')
+    .isString()
+    .trim()
+    .notEmpty()
+    .withMessage('hotel must have an id and name'),
   body(['location', 'date', 'description']).optional().isString(),
   validate,
   async (req, res) => {
@@ -218,7 +223,10 @@ app.post(//add a hotel
       const username = req.user.username;
       const hotelId = String(req.body.id);
 
-      const alreadySaved = await SavedHotel.findOne({ username, hotelId }).exec();
+      const alreadySaved = await SavedHotel.findOne({
+        username,
+        hotelId,
+      }).exec();
       if (alreadySaved) {
         return res.json(alreadySaved.toClient());
       }
@@ -241,11 +249,15 @@ app.post(//add a hotel
   },
 );
 
-app.post(//update one of the hotels
+app.post(
+  //update one of the hotels
   '/api/saved/:id',
   authenticateUser,
-  body('description').isString().withMessage('description must be string type'),  
-  body('imageSrc').optional().isArray({ max: 5 }).withMessage('a hotel can have at most 5 images'),
+  body('description').isString().withMessage('description must be string type'),
+  body('imageSrc')
+    .optional()
+    .isArray({ max: 5 })
+    .withMessage('a hotel can have at most 5 images'),
   body('imageSrc.*')
     .isString()
     .matches(/^data:image\/(jpeg|png|webp);base64,/)
@@ -293,7 +305,9 @@ app.post(
         return res.status(404).json({ error: 'did not find saved hotel' });
       }
       if (hotel.imageSrc.length + req.body.images.length > 5) {
-        return res.status(400).json({ error: 'a hotel can have at most 5 images' });
+        return res
+          .status(400)
+          .json({ error: 'a hotel can have at most 5 images' });
       }
 
       hotel.imageSrc.push(...req.body.images);
@@ -382,7 +396,7 @@ async function moveCompletedBookingToStayed(username) {
     ).exec();
   }
   await Bookings.deleteMany({
-  _id: { $in: completedBookings.map((b) => b._id) },
+    _id: { $in: completedBookings.map((b) => b._id) },
   }).exec();
 }
 
@@ -434,8 +448,7 @@ app.patch(
       let updatedUser;
 
       await session.withTransaction(async () => {
-        const user = await User.findById(req.user.userId)
-          .session(session);
+        const user = await User.findById(req.user.userId).session(session);
 
         if (!user) {
           throw Object.assign(new Error('User not found'), {
@@ -565,7 +578,9 @@ app.get('/api/profile/stays', authenticateUser, async (req, res) => {
     const username = req.user.username;
     await moveCompletedBookingToStayed(username);
 
-    const stays = await StayedHotel.find({ username }).sort({ date: -1 }).exec();
+    const stays = await StayedHotel.find({ username })
+      .sort({ date: -1 })
+      .exec();
 
     return res.json(stays.map((stay) => stay.toClient()));
   } catch (err) {
@@ -592,12 +607,14 @@ app.delete('/api/profile/stays/:id', authenticateUser, async (req, res) => {
 });
 // ===== PROFILE END =====
 
-
 // ===== CURRENT BOOKINGS START =====
-app.get('/api/bookings', authenticateUser, async (req, res) => {//get all bookings
+app.get('/api/bookings', authenticateUser, async (req, res) => {
+  //get all bookings
   try {
     await moveCompletedBookingToStayed(req.user.username);
-    const bookings = await Bookings.find({ username: req.user.username }).exec();
+    const bookings = await Bookings.find({
+      username: req.user.username,
+    }).exec();
     return res.json(bookings.map((b) => b.toClient()));
   } catch (err) {
     console.error(err);
@@ -605,11 +622,16 @@ app.get('/api/bookings', authenticateUser, async (req, res) => {//get all bookin
   }
 });
 
-app.post( //book a hotel to the bookings
+app.post(
+  //book a hotel to the bookings
   '/api/bookings',
   authenticateUser,
   body('id').notEmpty().withMessage('booking must have an id and name'),
-  body('name').isString().trim().notEmpty().withMessage('booking must have an id and name'),
+  body('name')
+    .isString()
+    .trim()
+    .notEmpty()
+    .withMessage('booking must have an id and name'),
   body(['location', 'description']).optional().isString(),
   validate,
   async (req, res) => {
@@ -617,7 +639,10 @@ app.post( //book a hotel to the bookings
       const username = req.user.username;
       const hotelId = String(req.body.id);
 
-      const alreadyBooked = await Bookings.findOne({ username, hotelId }).exec();
+      const alreadyBooked = await Bookings.findOne({
+        username,
+        hotelId,
+      }).exec();
       if (alreadyBooked) {
         return res.json(alreadyBooked.toClient());
       }
@@ -642,7 +667,8 @@ app.post( //book a hotel to the bookings
   },
 );
 
-app.post(//update a bookings notes, date, time
+app.post(
+  //update a bookings notes, date, time
   '/api/bookings/:id',
   authenticateUser,
   body(['description', 'checkIn', 'checkOut'])
@@ -660,7 +686,13 @@ app.post(//update a bookings notes, date, time
         return res.status(404).json({ error: 'did not find booking' });
       }
 
-      const { description, checkIn, checkOut, checkInTime = '', checkOutTime = '' } = req.body;
+      const {
+        description,
+        checkIn,
+        checkOut,
+        checkInTime = '',
+        checkOutTime = '',
+      } = req.body;
       booking.description = description;
       booking.checkIn = checkIn;
       booking.checkOut = checkOut;
@@ -678,19 +710,25 @@ app.post(//update a bookings notes, date, time
 
 app.post('/api/bookings/:id/archive', authenticateUser, async (req, res) => {
   try {
-    const booking = await Bookings.findOne({ username: req.user.username, hotelId: req.params.id }).exec();
-    if (!booking) return res.status(404).json({ error: 'did not find booking' });
+    const booking = await Bookings.findOne({
+      username: req.user.username,
+      hotelId: req.params.id,
+    }).exec();
+    if (!booking)
+      return res.status(404).json({ error: 'did not find booking' });
 
     await StayedHotel.updateOne(
       { bookingId: booking._id },
-      { $setOnInsert: {
-        bookingId: booking._id,
-        username: booking.username,
-        hotelId: booking.hotelId,
-        name: booking.name,
-        location: booking.location,
-        date: booking.checkOut || new Date().toISOString().slice(0, 10),
-      } },
+      {
+        $setOnInsert: {
+          bookingId: booking._id,
+          username: booking.username,
+          hotelId: booking.hotelId,
+          name: booking.name,
+          location: booking.location,
+          date: booking.checkOut || new Date().toISOString().slice(0, 10),
+        },
+      },
       { upsert: true },
     ).exec();
     await Bookings.deleteOne({ _id: booking._id }).exec();
@@ -723,9 +761,13 @@ app.delete('/api/bookings/:id', authenticateUser, async (req, res) => {
 
 function sendGooglePlacesError(res, error) {
   if (error.status === 429) {
-    return res.status(429).json({ error: 'Google Places request limit reached. Try again later.' });
+    return res
+      .status(429)
+      .json({ error: 'Google Places request limit reached. Try again later.' });
   }
-  return res.status(502).json({ error: 'Could not load Google Places data. Try again later.' });
+  return res
+    .status(502)
+    .json({ error: 'Could not load Google Places data. Try again later.' });
 }
 
 app.get('/api/hotels/search', async (req, res) => {
@@ -765,7 +807,11 @@ app.get('/api/hotels/:id', async (req, res) => {
 
   const apiKey = process.env.GOOGLE_PLACES_API_KEY?.trim();
   const placeId = id.slice(googleHotelPrefix.length);
-  if (!apiKey || !id.startsWith(googleHotelPrefix) || !/^[\w-]+$/.test(placeId)) {
+  if (
+    !apiKey ||
+    !id.startsWith(googleHotelPrefix) ||
+    !/^[\w-]+$/.test(placeId)
+  ) {
     return res.status(404).json({ error: 'Hotel not found' });
   }
 
@@ -792,7 +838,8 @@ app.post('/api/auth/forgot-password', async (req, res) => {
     }
 
     const genericResponse = {
-      message: 'If an account exists for that email, a reset link has been sent.',
+      message:
+        'If an account exists for that email, a reset link has been sent.',
     };
 
     const user = await User.findOne({ email: email.trim().toLowerCase() });
@@ -805,7 +852,6 @@ app.post('/api/auth/forgot-password', async (req, res) => {
     user.resetTokenExpires = new Date(Date.now() + RESET_TOKEN_EXPIRATION);
     await user.save();
 
-    
     const FRONTEND_URL = process.env.FRONTEND_URL || 'http://localhost:5173';
     const resetLink = `${FRONTEND_URL}/reset-password?token=${token}`;
 
@@ -848,7 +894,10 @@ app.post('/api/auth/reset-password', async (req, res) => {
         .json({ error: 'Token and new password are required' });
     }
 
-    const user = await User.findOne({ resetToken: token, resetTokenExpires: { $gt: new Date() } });
+    const user = await User.findOne({
+      resetToken: token,
+      resetTokenExpires: { $gt: new Date() },
+    });
     if (!user) {
       return res.status(400).json({ error: 'Invalid or expired token' });
     }
@@ -861,7 +910,9 @@ app.post('/api/auth/reset-password', async (req, res) => {
     return res.json({ message: 'Password has been reset successfully' });
   } catch (err) {
     console.error(err);
-    return res.status(500).json({ error: 'An error occurred while resetting the password' });
+    return res
+      .status(500)
+      .json({ error: 'An error occurred while resetting the password' });
   }
 });
 
