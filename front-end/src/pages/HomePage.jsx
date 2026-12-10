@@ -128,7 +128,10 @@ function HomePage() {
                 name={item.name}
                 location={item.location}
                 description={item.description}
-                Edit={() => handleEdit(item)}
+                confirmationNumber={item.confirmationNumber}
+                pricePaid={item.pricePaid}
+                roomType={item.roomType}
+                onClick={() => handleEdit(item)}
               />
             ))}
           </>

@@ -1,38 +1,66 @@
 import "./Card.css";
+import { formatDate, formatTime } from "../shared_content/formatDates";
 
-const formatDate = (dateString) => {
-  if (!dateString) return "";
+const numberOfNights = (checkInString, checkOutString) => {
+  if (!checkInString || !checkOutString) return null;
+  const [inYear, inMonth, inDay] = checkInString.split("-").map(Number);
+  const [outYear, outMonth, outDay] = checkOutString.split("-").map(Number);
+
+  const checkIn = new Date(inYear, inMonth - 1, inDay);
+  const checkOut = new Date(outYear, outMonth - 1, outDay);
+
+  return Math.round((checkOut - checkIn) / (1000 * 60 * 60 * 24));
+}
+
+const daysUntil = (dateString) => {
+  if (!dateString) return null;
   const [year, month, day] = dateString.split("-").map(Number);
-  return new Date(year, month - 1, day).toLocaleDateString("en-US", {//change to be based on diff location later??
-    month: "numeric",
-    day: "numeric",
-    year: "numeric",
-  });
-};
-
-const formatTime = (timeString) => {
-  if (!timeString) return "";
-  const [hours, minutes] = timeString.split(":").map(Number);
-  return new Date(2000, 0, 1, hours, minutes).toLocaleTimeString("en-US", {//change to be based on diff location later??
-    hour: "numeric",
-    minute: "2-digit",
-  });
-};
+  const checkIn = new Date(year, month - 1, day);
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  return Math.round((checkIn - today) / (1000 * 60 * 60 * 24));
+}
 
 function BookingCard(props) {
+  const days = daysUntil(props.checkIn);
+  const nights = numberOfNights(props.checkIn, props.checkOut)
   return (
-    <article className="card card-no-image">
+    <article className="card card-no-image card-clickable card-row"
+      onClick={props.onClick}
+      role = "button"
+      tabIndex = {0}
+      onKeyDown = {(E) => {
+        if (E.key === "Enter" || E.key === " ") {
+          E.preventDefault();
+          props.onClick();
+        }
+      }}
+    >
+
+      <div className="card-countdown">
+        <span className="card-countdown-number">{days}</span>
+        <span className="card-countdown-label">{days === 1 ? "DAY" : "DAYS"}</span>
+      </div>
+
+
       <div className="card-info">
         <div className="card-header">
           <h3 className="card-name">{props.name}</h3>
-          <button className="Saved-EditBtn card-header-btn" onClick={props.Edit}>Edit</button>
+          <span className = "card-nights">{nights} {nights === 1 ? "night" : "nights"}</span>
         </div>
         <div className="card-meta">
           {props.location && <span>{props.location}</span>}
         </div>
-        <div><strong>Check in:</strong> {formatDate(props.checkIn) || "Not set"} {formatTime(props.checkInTime)}</div>
-        <div><strong>Check out:</strong> {formatDate(props.checkOut) || "Not set"} {formatTime(props.checkOutTime)}</div>
-        {props.description && <p className="card-description">{props.description}</p>}
+        <div className="card-dates">
+          <div className = "card-date">
+            <strong>Check In</strong>
+            <span>{formatDate(props.checkIn) || "Not set"} {formatTime(props.checkInTime)}</span>
+          </div>
+          <div className = "card-date">
+            <strong>Check Out</strong>
+            <span>{formatDate(props.checkOut) || "Not set"} {formatTime(props.checkOutTime)}</span>
+          </div>
+        </div>
       </div>
     </article>
   );
