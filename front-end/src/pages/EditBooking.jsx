@@ -2,12 +2,18 @@ import "./EditSaved.css";
 import { useState, useRef, useEffect } from "react";
 
 function EditBooking(props) {
-  const [checkInDraft, setCheckInDraft] = useState(props.checkIn || '');
-  const [checkOutDraft, setCheckOutDraft] = useState(props.checkOut || '');
-  const [checkInTimeDraft, setCheckInTimeDraft] = useState(props.checkInTime || "");
-  const [checkOutTimeDraft, setCheckOutTimeDraft] = useState(props.checkOutTime || "");
+  const [checkInDraft, setCheckInDraft] = useState(props.checkIn || "");
+  const [checkOutDraft, setCheckOutDraft] = useState(props.checkOut || "");
+  const [checkInTimeDraft, setCheckInTimeDraft] = useState(
+    props.checkInTime || "",
+  );
+  const [checkOutTimeDraft, setCheckOutTimeDraft] = useState(
+    props.checkOutTime || "",
+  );
   const [draft, setDraft] = useState(props.description);
-  const [confirmationDraft, setConfirmationDraft] = useState(props.confirmationNumber || "");
+  const [confirmationDraft, setConfirmationDraft] = useState(
+    props.confirmationNumber || "",
+  );
   const [priceDraft, setPriceDraft] = useState(props.pricePaid || "");
   const [roomDraft, setRoomDraft] = useState(props.roomType || "");
   const [archiving, setArchiving] = useState(false);
@@ -45,7 +51,11 @@ function EditBooking(props) {
       <div id="edit-card-container">
         <article className="edit-card edit-booking-card">
           <div className="edit-booking-header">
-            <button className="edit-back-btn" onClick={props.goBack} aria-label="Back">
+            <button
+              className="edit-back-btn"
+              onClick={props.goBack}
+              aria-label="Back"
+            >
               ‹
             </button>
 
@@ -56,29 +66,49 @@ function EditBooking(props) {
                 aria-haspopup="true"
                 aria-expanded={menuOpen}
                 aria-label="Booking options"
-                >
+              >
                 ⋯
               </button>
 
               {menuOpen && (
                 <ul className="edit-menu-list" role="menu">
                   <li>
-                    <button role="menuitem" onClick={() => { setIsEditing(true); setMenuOpen(false); }}>
+                    <button
+                      role="menuitem"
+                      onClick={() => {
+                        setIsEditing(true);
+                        setMenuOpen(false);
+                      }}
+                    >
                       Edit
                     </button>
                   </li>
                   <li>
-                    <button role="menuitem" onClick={() => { props.onToggleSaved(); setMenuOpen(false); }}>
+                    <button
+                      role="menuitem"
+                      onClick={() => {
+                        props.onToggleSaved();
+                        setMenuOpen(false);
+                      }}
+                    >
                       {props.isSaved ? "Remove from Saved" : "Add to Saved"}
                     </button>
                   </li>
                   <li>
-                    <button role="menuitem" onClick={handleArchive} disabled={archiving}>
+                    <button
+                      role="menuitem"
+                      onClick={handleArchive}
+                      disabled={archiving}
+                    >
                       Archive
                     </button>
                   </li>
                   <li>
-                    <button role="menuitem" className="edit-menu-danger" onClick={() => props.onDelete(props.id)}>
+                    <button
+                      role="menuitem"
+                      className="edit-menu-danger"
+                      onClick={() => props.onDelete(props.id)}
+                    >
                       Delete
                     </button>
                   </li>
@@ -86,7 +116,7 @@ function EditBooking(props) {
               )}
             </div>
           </div>
-          
+
           <div className="edit-card-info">
             <h3 className="edit-card-name">{props.name}</h3>
             <div className="edit-card-meta">
@@ -117,7 +147,7 @@ function EditBooking(props) {
                 className="edit-date-input"
                 type="time"
                 disabled={!isEditing}
-                value={checkInTimeDraft }
+                value={checkInTimeDraft}
                 onChange={(e) => setCheckInTimeDraft(e.target.value)}
               />
             </div>
@@ -175,24 +205,35 @@ function EditBooking(props) {
           </div>
         </article>
       </div>
-      
-      {isEditing &&(
-      <div id="edit-card-actions-container">
-        <button
-          className="EditSaved-Btn"
-          onClick={async () => {
-            setSaveError("");
-            const saved = await props.onSave(props.id, draft, checkInDraft, checkOutDraft, checkInTimeDraft, checkOutTimeDraft, confirmationDraft, priceDraft, roomDraft);
-            if (saved) {
-              setIsEditing(false);
-            } else {
-              setSaveError("Couldn't save changes. Please try again.");
-            }
-          }}
-        >
-          Save Changes
-        </button>
-      </div>)}
+
+      {isEditing && (
+        <div id="edit-card-actions-container">
+          <button
+            className="EditSaved-Btn"
+            onClick={async () => {
+              setSaveError("");
+              const saved = await props.onSave(
+                props.id,
+                draft,
+                checkInDraft,
+                checkOutDraft,
+                checkInTimeDraft,
+                checkOutTimeDraft,
+                confirmationDraft,
+                priceDraft,
+                roomDraft,
+              );
+              if (saved) {
+                setIsEditing(false);
+              } else {
+                setSaveError("Couldn't save changes. Please try again.");
+              }
+            }}
+          >
+            Save Changes
+          </button>
+        </div>
+      )}
       {saveError && <p role="alert">{saveError}</p>}
       {archiveError && <p role="alert">{archiveError}</p>}
     </div>

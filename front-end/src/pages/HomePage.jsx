@@ -7,8 +7,14 @@ import { useCurBookings } from "../shared_content/SavedCurrentBookings";
 import BookingCard from "../components/BookingCard";
 
 function HomePage() {
-  const { curBookings, loading, error, deleteBooking, archiveBooking, updateBooking } =
-    useCurBookings();
+  const {
+    curBookings,
+    loading,
+    error,
+    deleteBooking,
+    archiveBooking,
+    updateBooking,
+  } = useCurBookings();
   const [currentView, setCurrentView] = useState("noEdit");
   const [activeItemEdit, setActiveItemEdit] = useState(null);
   const [searchText, setSearchText] = useState(""); //this one is for search feature
@@ -23,10 +29,12 @@ function HomePage() {
 
   function handleSearch(event) {
     event.preventDefault();
-    setSearch(({ requestId }) => ({ query: searchText.trim(), requestId: requestId + 1 }));
+    setSearch(({ requestId }) => ({
+      query: searchText.trim(),
+      requestId: requestId + 1,
+    }));
   }
   // this makes the page to stay at home after using search
-
 
   const handleEdit = (item) => {
     setCurrentView("edit");
@@ -38,9 +46,29 @@ function HomePage() {
     setActiveItemEdit(null);
   };
 
-  const handleSave = async (id, newDescription, newCheckIn, newCheckOut, newCheckInTime, newCheckOutTime, newConfirmation, newPrice, newRoom) => {
+  const handleSave = async (
+    id,
+    newDescription,
+    newCheckIn,
+    newCheckOut,
+    newCheckInTime,
+    newCheckOutTime,
+    newConfirmation,
+    newPrice,
+    newRoom,
+  ) => {
     try {
-      await updateBooking(id, newDescription, newCheckIn, newCheckOut, newCheckInTime, newCheckOutTime, newConfirmation, newPrice, newRoom);
+      await updateBooking(
+        id,
+        newDescription,
+        newCheckIn,
+        newCheckOut,
+        newCheckInTime,
+        newCheckOutTime,
+        newConfirmation,
+        newPrice,
+        newRoom,
+      );
       return true;
     } catch (err) {
       console.error(err.message);
@@ -71,7 +99,7 @@ function HomePage() {
       });
     } catch (err) {
       console.error(err.message);
-    } 
+    }
   };
 
   return currentView === "noEdit" ? (
@@ -79,28 +107,31 @@ function HomePage() {
       <header className="home-header">
         <img src="https://picsum.photos/340/180" className="logo" />
         <div className="home-search-area">
-        <form className="home-search" onSubmit={handleSearch}>
-        <label className="home-search-label" htmlFor="home-search-input">
-        </label>
+          <form className="home-search" onSubmit={handleSearch}>
+            <label
+              className="home-search-label"
+              htmlFor="home-search-input"
+            ></label>
 
-        <input
-          id="home-search-input"
-          className="home-search-input"
-          type="search"
-          placeholder="Hotel name or location"
-          value={searchText}
-          onChange={(event) => setSearchText(event.target.value)}
-        />
+            <input
+              id="home-search-input"
+              className="home-search-input"
+              type="search"
+              placeholder="Hotel name or location"
+              value={searchText}
+              onChange={(event) => setSearchText(event.target.value)}
+            />
 
-        <button className="home-search-button" type="submit">
-          Search
-        </button>
-      </form>
-      <p className="home-search-hint">
-        Search by a hotel's location (e.g. state, city, country), its name, its address, or a combination of the previous.
-      </p>
-      </div>
-    </header>
+            <button className="home-search-button" type="submit">
+              Search
+            </button>
+          </form>
+          <p className="home-search-hint">
+            Search by a hotel's location (e.g. state, city, country), its name,
+            its address, or a combination of the previous.
+          </p>
+        </div>
+      </header>
 
       {search.query && (
         <>
@@ -117,9 +148,6 @@ function HomePage() {
           <HotelSearchResults key={search.requestId} query={search.query} />
         </>
       )}
-
-
-
 
       <div id="home-page-current-bookings">
         {loading ? (

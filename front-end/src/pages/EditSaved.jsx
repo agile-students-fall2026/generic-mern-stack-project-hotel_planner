@@ -9,7 +9,9 @@ function EditSaved(props) {
   const [uploadError, setUploadError] = useState("");
   const { savedItems } = useSaved();
 
-  const current = savedItems.find((item) => String(item.id) === String(props.id));
+  const current = savedItems.find(
+    (item) => String(item.id) === String(props.id),
+  );
   const [images, setImages] = useState(current?.imageSrc || []);
 
   const handleUpload = async (e) => {
@@ -17,7 +19,9 @@ function EditSaved(props) {
     try {
       const room = 5 - images.length;
       const files = [...e.target.files].slice(0, room);
-      const newImages = await Promise.all(files.map((file) => compressImage(file)));
+      const newImages = await Promise.all(
+        files.map((file) => compressImage(file)),
+      );
       setImages((prev) => [...prev, ...newImages].slice(0, 5));
     } catch (err) {
       setUploadError("Couldn't read one of the photos");
@@ -97,10 +101,7 @@ function EditSaved(props) {
         >
           Save Changes
         </button>
-        <button
-          className="EditSaved-Btn"
-          onClick={() => props.onBook()}
-        >
+        <button className="EditSaved-Btn" onClick={() => props.onBook()}>
           {props.isBooked ? "Remove from Bookings" : "Book Hotel"}
         </button>
       </div>
