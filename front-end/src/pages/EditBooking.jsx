@@ -2,10 +2,14 @@ import "./EditSaved.css";
 import { useState } from "react";
 
 function EditBooking(props) {
-  const [checkInDraft, setCheckInDraft] = useState(props.checkIn || '');
-  const [checkOutDraft, setCheckOutDraft] = useState(props.checkOut || '');
-  const [checkInTimeDraft, setCheckInTimeDraft] = useState(props.checkInTime || "");
-  const [checkOutTimeDraft, setCheckOutTimeDraft] = useState(props.checkOutTime || "");
+  const [checkInDraft, setCheckInDraft] = useState(props.checkIn || "");
+  const [checkOutDraft, setCheckOutDraft] = useState(props.checkOut || "");
+  const [checkInTimeDraft, setCheckInTimeDraft] = useState(
+    props.checkInTime || "",
+  );
+  const [checkOutTimeDraft, setCheckOutTimeDraft] = useState(
+    props.checkOutTime || "",
+  );
   const [draft, setDraft] = useState(props.description);
   const [archiving, setArchiving] = useState(false);
   const [archiveError, setArchiveError] = useState("");
@@ -49,7 +53,7 @@ function EditBooking(props) {
               <input
                 className="edit-date-input"
                 type="time"
-                value={checkInTimeDraft }
+                value={checkInTimeDraft}
                 onChange={(e) => setCheckInTimeDraft(e.target.value)}
               />
             </div>
@@ -90,18 +94,26 @@ function EditBooking(props) {
         <button
           className="EditSaved-Btn"
           onClick={() => {
-            props.onSave(props.id, draft, checkInDraft, checkOutDraft, checkInTimeDraft, checkOutTimeDraft);
+            props.onSave(
+              props.id,
+              draft,
+              checkInDraft,
+              checkOutDraft,
+              checkInTimeDraft,
+              checkOutTimeDraft,
+            );
           }}
         >
           Save Changes
         </button>
-        <button
-          className="EditSaved-Btn"
-          onClick={() => props.onToggleSaved()}
-        >
+        <button className="EditSaved-Btn" onClick={() => props.onToggleSaved()}>
           {props.isSaved ? "Remove from Saved" : "Add to Saved"}
         </button>
-        <button className="EditSaved-Btn" onClick={handleArchive} disabled={archiving}>
+        <button
+          className="EditSaved-Btn"
+          onClick={handleArchive}
+          disabled={archiving}
+        >
           Archive
         </button>
         {archiveError && <p role="alert">{archiveError}</p>}
