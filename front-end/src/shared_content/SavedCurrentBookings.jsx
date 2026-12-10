@@ -82,7 +82,7 @@ export function SavedCurrentBooking({ children }) {
     }
   };
 
-  const updateBooking = async (id, newDescription, newCheckIn, newCheckOut, newCheckInTime, newCheckOutTime) => {
+  const updateBooking = async (id, newDescription, newCheckIn, newCheckOut, newCheckInTime, newCheckOutTime, newConfirmation, newPrice, newRoom) => {
     const res = await fetch(`/api/bookings/${id}`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -92,6 +92,9 @@ export function SavedCurrentBooking({ children }) {
         checkOut: newCheckOut,
         checkInTime: newCheckInTime,
         checkOutTime: newCheckOutTime,
+        confirmationNumber: newConfirmation,
+        pricePaid: newPrice,
+        roomType: newRoom,
       }),
     });
     if (!res.ok) throw new Error("Couldn't save booking");

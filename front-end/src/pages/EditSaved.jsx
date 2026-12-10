@@ -30,7 +30,7 @@ function EditSaved(props) {
   };
 
   return (
-    <div className="edit-page-wrapper">
+    <div className="edit-page-wrapper edit-saved-page">
       <div id="edit-card-container">
         <article className="edit-card">
           <div className="edit-image-and-edit">

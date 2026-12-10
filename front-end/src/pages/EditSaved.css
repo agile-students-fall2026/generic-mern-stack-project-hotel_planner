@@ -164,3 +164,74 @@
   height: 3.5rem;
   object-fit: cover;
 }
+
+.edit-saved-page {
+  height: 100%;
+  box-sizing: border-box;
+}
+
+.edit-saved-page #edit-card-container {
+  margin-top: 0;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+}
+
+.edit-saved-page .edit-card {
+  aspect-ratio: auto;
+  flex: 1;
+}
+
+.edit-booking-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.edit-menu {
+  position: relative;
+}
+
+.edit-menu-toggle,
+.edit-back-btn {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  padding: 0.25rem 0.5rem;
+}
+
+.edit-menu-toggle:hover,
+.edit-back-btn:hover {
+  background: #f0f0f0;
+}
+
+.edit-menu-list {
+  position: absolute;
+  right: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  white-space: nowrap;
+}
+
+.edit-menu-list button {
+  width: 100%;
+  padding: 0.5rem 1rem;
+  text-align: left;
+  background: none;
+  border: none;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.edit-menu-list button:hover {
+  background: #f5f5f5;
+}
+
+.edit-menu-danger {
+  color: #c0392b;
+}

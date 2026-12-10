@@ -32,12 +32,13 @@ function HomePage() {
     setActiveItemEdit(null);
   };
 
-  const handleSave = async (id, newDescription, newCheckIn, newCheckOut, newCheckInTime, newCheckOutTime) => {
+  const handleSave = async (id, newDescription, newCheckIn, newCheckOut, newCheckInTime, newCheckOutTime, newConfirmation, newPrice, newRoom) => {
     try {
-      await updateBooking(id, newDescription, newCheckIn, newCheckOut, newCheckInTime, newCheckOutTime);
-      handleGoBack();
+      await updateBooking(id, newDescription, newCheckIn, newCheckOut, newCheckInTime, newCheckOutTime, newConfirmation, newPrice, newRoom);
+      return true;
     } catch (err) {
       console.error(err.message);
+      return false;
     }
   };
 
@@ -148,6 +149,9 @@ function HomePage() {
       name={activeItemEdit.name}
       location={activeItemEdit.location}
       description={activeItemEdit.description}
+      confirmationNumber={activeItemEdit.confirmationNumber}
+      pricePaid={activeItemEdit.pricePaid}
+      roomType={activeItemEdit.roomType}
       goBack={handleGoBack}
       onSave={handleSave}
       onDelete={handleDelete}
