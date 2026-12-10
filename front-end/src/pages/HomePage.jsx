@@ -7,8 +7,14 @@ import { useCurBookings } from "../shared_content/SavedCurrentBookings";
 import BookingCard from "../components/BookingCard";
 
 function HomePage() {
-  const { curBookings, loading, error, deleteBooking, archiveBooking, updateBooking } =
-    useCurBookings();
+  const {
+    curBookings,
+    loading,
+    error,
+    deleteBooking,
+    archiveBooking,
+    updateBooking,
+  } = useCurBookings();
   const [currentView, setCurrentView] = useState("noEdit");
   const [activeItemEdit, setActiveItemEdit] = useState(null);
   const [searchText, setSearchText] = useState(""); //this one is for search feature
@@ -23,10 +29,12 @@ function HomePage() {
 
   function handleSearch(event) {
     event.preventDefault();
-    setSearch(({ requestId }) => ({ query: searchText.trim(), requestId: requestId + 1 }));
+    setSearch(({ requestId }) => ({
+      query: searchText.trim(),
+      requestId: requestId + 1,
+    }));
   }
   // this makes the page to stay at home after using search
-
 
   const handleEdit = (item) => {
     setCurrentView("edit");
@@ -38,12 +46,33 @@ function HomePage() {
     setActiveItemEdit(null);
   };
 
-  const handleSave = async (id, newDescription, newCheckIn, newCheckOut, newCheckInTime, newCheckOutTime) => {
+  const handleSave = async (
+    id,
+    newDescription,
+    newCheckIn,
+    newCheckOut,
+    newCheckInTime,
+    newCheckOutTime,
+    newConfirmation,
+    newPrice,
+    newRoom,
+  ) => {
     try {
-      await updateBooking(id, newDescription, newCheckIn, newCheckOut, newCheckInTime, newCheckOutTime);
-      handleGoBack();
+      await updateBooking(
+        id,
+        newDescription,
+        newCheckIn,
+        newCheckOut,
+        newCheckInTime,
+        newCheckOutTime,
+        newConfirmation,
+        newPrice,
+        newRoom,
+      );
+      return true;
     } catch (err) {
       console.error(err.message);
+      return false;
     }
   };
 
@@ -51,6 +80,7 @@ function HomePage() {
     /*modify for data base later*/
   }
   const handleDelete = async (id) => {
+    if (!window.confirm("Delete this booking?")) return;
     try {
       await deleteBooking(id);
       handleGoBack();
@@ -69,32 +99,39 @@ function HomePage() {
       });
     } catch (err) {
       console.error(err.message);
-    } 
+    }
   };
 
   return currentView === "noEdit" ? (
     <main className="homepage home-with-search">
       <header className="home-header">
         <img src="https://picsum.photos/340/180" className="logo" />
+        <div className="home-search-area">
+          <form className="home-search" onSubmit={handleSearch}>
+            <label
+              className="home-search-label"
+              htmlFor="home-search-input"
+            ></label>
+
+            <input
+              id="home-search-input"
+              className="home-search-input"
+              type="search"
+              placeholder="Hotel name or location"
+              value={searchText}
+              onChange={(event) => setSearchText(event.target.value)}
+            />
+
+            <button className="home-search-button" type="submit">
+              Search
+            </button>
+          </form>
+          <p className="home-search-hint">
+            Search by a hotel's location (e.g. state, city, country), its name,
+            its address, or a combination of the previous.
+          </p>
+        </div>
       </header>
-      <form className="home-search" onSubmit={handleSearch}>
-      <label className="home-search-label" htmlFor="home-search-input">
-        Search
-      </label>
-
-      <input
-        id="home-search-input"
-        className="home-search-input"
-        type="search"
-        placeholder="Hotel name or location"
-        value={searchText}
-        onChange={(event) => setSearchText(event.target.value)}
-      />
-
-      <button className="home-search-button" type="submit">
-        Search
-      </button>
-    </form>
 
       {search.query && (
         <>
@@ -106,14 +143,11 @@ function HomePage() {
               setSearch({ query: "", requestId: 0 });
             }}
           >
-            ← Back
+            Back
           </button>
           <HotelSearchResults key={search.requestId} query={search.query} />
         </>
       )}
-
-
-
 
       <div id="home-page-current-bookings">
         {loading ? (
@@ -124,7 +158,7 @@ function HomePage() {
           <p>You dont have any current bookings yet!</p>
         ) : (
           <>
-            <p>Current Bookings</p>
+            <h2>Current Bookings</h2>
             {sortedBookings.map((item) => (
               <BookingCard
                 key={item.id}
@@ -135,7 +169,10 @@ function HomePage() {
                 name={item.name}
                 location={item.location}
                 description={item.description}
-                Edit={() => handleEdit(item)}
+                confirmationNumber={item.confirmationNumber}
+                pricePaid={item.pricePaid}
+                roomType={item.roomType}
+                onClick={() => handleEdit(item)}
               />
             ))}
           </>
@@ -152,6 +189,9 @@ function HomePage() {
       name={activeItemEdit.name}
       location={activeItemEdit.location}
       description={activeItemEdit.description}
+      confirmationNumber={activeItemEdit.confirmationNumber}
+      pricePaid={activeItemEdit.pricePaid}
+      roomType={activeItemEdit.roomType}
       goBack={handleGoBack}
       onSave={handleSave}
       onDelete={handleDelete}

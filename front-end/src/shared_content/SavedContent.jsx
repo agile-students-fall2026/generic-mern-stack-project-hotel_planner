@@ -64,6 +64,7 @@ export function SavedContent({ children }) {
   const toggleSaved = async (hotel) => {
     try {
       if (isSaved(hotel.id)) {
+      if (!window.confirm("Remove this hotel from your saved hotels?")) return;
         await removeSaved(hotel.id);
       } else {
         await addSaved(hotel);

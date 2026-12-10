@@ -1,4 +1,10 @@
-import { createContext, useCallback, useContext, useEffect, useState } from "react";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useState,
+} from "react";
 
 const curBookingContext = createContext(null);
 
@@ -13,23 +19,23 @@ export function SavedCurrentBooking({ children }) {
   const sameId = (a, b) => String(a) === String(b);
 
   const loadBookings = useCallback(async () => {
-      try {
-        const res = await fetch("/api/bookings");
-        if (res.status === 401) {
-          setCurBookings([]);
-          return;
-        }
-        if (!res.ok) {
-          throw new Error(`Server error ${res.status}`);
-        }
-        const data = await res.json();
-        setCurBookings(data);
-      } catch (err) {
-        setError(err.message);
-      } finally {
-        setLoading(false);
+    try {
+      const res = await fetch("/api/bookings");
+      if (res.status === 401) {
+        setCurBookings([]);
+        return;
       }
-    }, []);
+      if (!res.ok) {
+        throw new Error(`Server error ${res.status}`);
+      }
+      const data = await res.json();
+      setCurBookings(data);
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setLoading(false);
+    }
+  }, []);
 
   useEffect(() => {
     loadBookings();
@@ -46,7 +52,8 @@ export function SavedCurrentBooking({ children }) {
     });
     if (!res.ok) throw new Error("Couldn't book hotel");
     const newBooking = await res.json();
-    setCurBookings((savedList) => //maybe make this re fetch after every data base update instead of updating? many pros and cons
+    setCurBookings((savedList) =>
+      //maybe make this re fetch after every data base update instead of updating? many pros and cons
       savedList.some((item) => sameId(item.id, newBooking.id))
         ? savedList
         : [...savedList, newBooking],
@@ -56,15 +63,20 @@ export function SavedCurrentBooking({ children }) {
   const deleteBooking = async (id) => {
     const res = await fetch(`/api/bookings/${id}`, { method: "DELETE" });
     if (!res.ok) throw new Error("Couldn't delete booking");
-    setCurBookings((savedList) => //maybe make this re fetch after every data base update instead of updating? many pros and cons
+    setCurBookings((savedList) =>
+      //maybe make this re fetch after every data base update instead of updating? many pros and cons
       savedList.filter((item) => !sameId(item.id, id)),
     );
   };
 
   const archiveBooking = async (id) => {
-    const res = await fetch(`/api/bookings/${encodeURIComponent(id)}/archive`, { method: "POST" });
+    const res = await fetch(`/api/bookings/${encodeURIComponent(id)}/archive`, {
+      method: "POST",
+    });
     if (!res.ok) throw new Error("Couldn't archive booking");
-    setCurBookings((bookings) => bookings.filter((item) => !sameId(item.id, id)));
+    setCurBookings((bookings) =>
+      bookings.filter((item) => !sameId(item.id, id)),
+    );
   };
 
   const toggleBookingSaved = async (hotel) => {
@@ -73,6 +85,7 @@ export function SavedCurrentBooking({ children }) {
     }
     try {
       if (isBookingSaved(hotel.id)) {
+        if (!window.confirm("Remove this booking?")) return;
         await deleteBooking(hotel.id);
       } else {
         await addBooking(hotel);
@@ -82,7 +95,17 @@ export function SavedCurrentBooking({ children }) {
     }
   };
 
-  const updateBooking = async (id, newDescription, newCheckIn, newCheckOut, newCheckInTime, newCheckOutTime) => {
+  const updateBooking = async (
+    id,
+    newDescription,
+    newCheckIn,
+    newCheckOut,
+    newCheckInTime,
+    newCheckOutTime,
+    newConfirmation,
+    newPrice,
+    newRoom,
+  ) => {
     const res = await fetch(`/api/bookings/${id}`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -92,11 +115,15 @@ export function SavedCurrentBooking({ children }) {
         checkOut: newCheckOut,
         checkInTime: newCheckInTime,
         checkOutTime: newCheckOutTime,
+        confirmationNumber: newConfirmation,
+        pricePaid: newPrice,
+        roomType: newRoom,
       }),
     });
     if (!res.ok) throw new Error("Couldn't save booking");
     const updated = await res.json();
-    setCurBookings((bookingList) => //maybe make this re fetch after every data base update instead of updating?
+    setCurBookings((bookingList) =>
+      //maybe make this re fetch after every data base update instead of updating?
       bookingList.map((item) => (sameId(item.id, id) ? updated : item)),
     );
   };

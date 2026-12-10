@@ -50,6 +50,7 @@ function Profile() {
     }, [navigate, loadBookings]);
 
     async function removeStay(id) {
+        if (!window.confirm("Remove this stay from your history?")) return;
         setRemovingStay(id);
         setRemoveError("");
         try {
