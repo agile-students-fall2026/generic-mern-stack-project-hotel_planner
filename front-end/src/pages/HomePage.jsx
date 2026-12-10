@@ -70,25 +70,24 @@ function HomePage() {
     <main className="homepage home-with-search">
       <header className="home-header">
         <img src="https://picsum.photos/340/180" className="logo" />
-      </header>
-      <form className="home-search" onSubmit={handleSearch}>
-      <label className="home-search-label" htmlFor="home-search-input">
-        Search
-      </label>
+        <form className="home-search" onSubmit={handleSearch}>
+        <label className="home-search-label" htmlFor="home-search-input">
+        </label>
 
-      <input
-        id="home-search-input"
-        className="home-search-input"
-        type="search"
-        placeholder="Hotel name or location"
-        value={searchText}
-        onChange={(event) => setSearchText(event.target.value)}
-      />
+        <input
+          id="home-search-input"
+          className="home-search-input"
+          type="search"
+          placeholder="Hotel name or location"
+          value={searchText}
+          onChange={(event) => setSearchText(event.target.value)}
+        />
 
-      <button className="home-search-button" type="submit">
-        Search
-      </button>
-    </form>
+        <button className="home-search-button" type="submit">
+          Search
+        </button>
+      </form>
+    </header>
 
       {search.query && (
         <>
@@ -118,7 +117,7 @@ function HomePage() {
           <p>You dont have any current bookings yet!</p>
         ) : (
           <>
-            <p>Current Bookings</p>
+            <h2>Current Bookings</h2>
             {curBookings.map((item) => (
               <BookingCard
                 key={item.id}
