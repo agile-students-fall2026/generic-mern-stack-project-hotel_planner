@@ -1,374 +1,167 @@
 .profile {
-  --profile-primary: #222;
-  --profile-dark: #222;
-  --profile-muted: #666;
-  --profile-border: #ddd;
-  --profile-soft: #eee;
-  --profile-danger: #333;
-
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  text-align: left;
-  padding: 1rem;
-  gap: 1rem;
   height: 100%;
   overflow-y: auto;
   box-sizing: border-box;
-  background-color: #f2f2f2;
-  color: #222;
+  padding: 16px;
+  background: white;
+  color: black;
+  text-align: left;
 }
-
-/* Profile header */
 
 .profile-header,
 .profile-statistics {
-  background-color: white;
-  border: 1px solid #ddd;
-  border-radius: 8px;
-  padding: 1.25rem;
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #ccc;
 }
 
-.profile-header .profile-title {
-  font-size: 1.5rem;
-  font-weight: 600;
-  margin: 0 0 1rem;
-  color: #222;
+.profile-title {
+  margin: 0 0 12px;
+  font-size: 22px;
 }
 
 .profile-identity {
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: 12px;
 }
 
 .profile-avatar {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 58px;
-  height: 58px;
+  width: 50px;
+  height: 50px;
   flex-shrink: 0;
-  border-radius: 50%;
-  background-color: #eee;
-  color: #333;
-  font-size: 1.6rem;
-  font-weight: 600;
+  border: 1px solid #aaa;
 }
 
 .profile-user-info {
   min-width: 0;
-}
-
-.profile-user-info h3 {
-  margin: 0 0 0.25rem;
-  font-size: 1.15rem;
-  font-weight: 600;
   overflow-wrap: anywhere;
 }
 
-.profile-header p {
-  margin: 0.2rem 0;
-  font-size: 0.875rem;
-  color: #666;
-  overflow-wrap: anywhere;
+.profile-user-info h3,
+.profile-user-info p {
+  margin: 4px 0;
 }
 
-/* Buttons */
-
-.edit-profile-button,
-.profile-edit-actions button,
-.profile-actions button {
-  padding: 0.75rem;
-  border: 1px solid #ccc;
-  border-radius: 6px;
-  background-color: white;
-  color: #222;
-  font-size: 0.875rem;
+.profile button {
+  padding: 6px 12px;
+  border: 1px solid #999;
+  border-radius: 0;
+  background: #eee;
+  color: black;
+  font: inherit;
   cursor: pointer;
 }
 
+.profile button:hover {
+  background: #ddd;
+}
+
+.profile button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.profile button:focus-visible {
+  outline: 2px solid #555;
+  outline-offset: 2px;
+}
+
 .edit-profile-button {
-  width: 100%;
-  margin-top: 1rem;
+  margin-top: 12px;
 }
-
-.edit-profile-button:hover,
-.profile-cancel-button:hover,
-.profile-saved-button:hover {
-  background-color: #eee;
-}
-
-/* Edit profile form */
 
 .profile-edit-form {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
-}
-
-.profile-edit-form label {
-  font-size: 0.875rem;
-  font-weight: 500;
+  gap: 8px;
 }
 
 .profile-edit-form input,
 .profile-stay-search {
   width: 100%;
   box-sizing: border-box;
-  padding: 0.7rem;
-  border: 1px solid #ccc;
-  border-radius: 6px;
-  background-color: white;
-  color: #222;
+  padding: 8px;
+  border: 1px solid #999;
+  border-radius: 0;
+  background: white;
+  color: black;
   font: inherit;
-  font-size: 0.875rem;
-  margin-bottom: 0.5rem;
 }
 
-.profile-edit-form input:focus,
-.profile-stay-search:focus {
-  outline: 2px solid #666;
-  outline-offset: 1px;
-}
-
-.profile-edit-form input::placeholder {
-  color: #777;
-}
-
-.profile-edit-actions {
+.profile-edit-actions,
+.profile-actions {
   display: flex;
-  gap: 0.75rem;
-  margin-top: 0.5rem;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
 }
 
-.profile-edit-actions button {
-  flex: 1;
+.profile-error,
+.profile .error {
+  color: #b00000;
 }
 
-.profile-edit-actions .profile-save-button {
-  background-color: #222;
-  color: white;
-  border-color: #222;
-}
-
-.profile-edit-actions .profile-save-button:hover {
-  background-color: #444;
-}
-
-.profile-header .profile-error,
-.profile-header .profile-success {
-  color: #333;
-  font-size: 0.85rem;
-  padding: 0.65rem;
-  margin-top: 0.5rem;
-  background-color: #eee;
-  border: 1px solid #ccc;
-  border-radius: 6px;
-}
-
-.profile-header .profile-error {
-  border-left: 3px solid #333;
-}
-
-/* Hotel stays */
-
-.profile-stats-summary {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding-bottom: 1rem;
-  border-bottom: 1px solid #ddd;
+.profile-success {
+  color: green;
 }
 
 .profile-statistics h3 {
-  font-size: 0.9rem;
-  font-weight: 500;
-  color: #666;
-  margin: 0 0 0.35rem;
+  margin: 0 0 8px;
+  font-size: 16px;
 }
 
 .profile-stays-count {
-  font-size: 2.4rem;
-  line-height: 1.1;
-  font-weight: 600;
-  color: #222;
+  font-size: 16px;
 }
-
-.profile-stats-icon,
-.profile-stay-icon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background-color: #eee;
-  color: #333;
-  border-radius: 6px;
-  flex-shrink: 0;
-}
-
-.profile-stats-icon {
-  width: 48px;
-  height: 48px;
-}
-
-.profile-stay-icon {
-  width: 36px;
-  height: 36px;
-}
-
-.profile-statistics p {
-  margin: 0.5rem 0;
-  font-size: 0.875rem;
-  color: #666;
-}
-
-/* Year selector */
 
 .profile .year-slider {
   display: flex;
-  overflow-x: auto;
-  gap: 0.5rem;
-  padding: 1rem 0;
-  scrollbar-width: none;
-}
-
-.profile .year-slider::-webkit-scrollbar {
-  display: none;
-}
-
-.profile .year-button {
-  flex-shrink: 0;
-  padding: 0.5rem 1rem;
-  border: 1px solid #ddd;
-  border-radius: 6px;
-  background-color: #eee;
-  color: #333;
-  font-size: 0.8rem;
-  cursor: pointer;
-}
-
-.profile .year-button:hover {
-  background-color: #ddd;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 12px 0;
 }
 
 .profile .year-button.active {
-  background-color: #222;
+  background: #333;
   color: white;
-  border-color: #222;
 }
 
-/* Past stays list */
+.profile-stay-search {
+  margin-bottom: 12px;
+}
 
 .profile-statistics ul {
   list-style: none;
-  padding: 0;
   margin: 0;
+  padding: 0;
 }
 
 .profile-stay-item {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
-  padding: 0.85rem 0;
-  border-bottom: 1px solid #ddd;
-}
-
-.profile-stay-item:last-child {
-  border-bottom: none;
-  padding-bottom: 0;
+  gap: 8px;
+  padding: 12px 0;
+  border-bottom: 1px solid #ccc;
 }
 
 .profile-stay-info {
   flex: 1;
+  min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
-  min-width: 0;
-}
-
-.profile-stay-info strong {
-  font-size: 0.9rem;
-  font-weight: 500;
-  color: #222;
+  gap: 4px;
   overflow-wrap: anywhere;
-}
-
-.profile-stay-info span {
-  font-size: 0.8rem;
-  color: #666;
 }
 
 .profile-stay-item button {
   flex-shrink: 0;
-  padding: 0.25rem 0.5rem;
-  background-color: white;
-  color: #222;
-  border: 1px solid #ccc;
-  border-radius: 6px;
-  font-size: 0.75rem;
-  cursor: pointer;
 }
 
-.profile-stay-info .profile-stay-note {
-  margin: 0.25rem 0 0;
-  font-size: 0.8rem;
-  overflow-wrap: anywhere;
+.profile-stay-note {
+  margin: 4px 0;
   white-space: pre-wrap;
-}
-
-/* Bottom actions */
-
-.profile-actions {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-  margin-top: auto;
-}
-
-.profile-actions button {
-  width: 100%;
-}
-
-.profile-actions .profile-saved-button {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  font-weight: 500;
-}
-
-.profile-chevron {
-  margin-left: auto;
-  color: #666;
-}
-
-.profile-actions .sign-out {
-  background-color: transparent;
-  border: none;
-  color: #333;
-  font-weight: 500;
-}
-
-.profile-actions .sign-out:hover {
-  background-color: #ddd;
-}
-
-.profile button:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
-}
-
-.profile button:focus-visible {
-  outline: 2px solid #666;
-  outline-offset: 2px;
-}
-
-@media (max-width: 380px) {
-  .profile {
-    padding: 0.75rem;
-  }
-
-  .profile-header,
-  .profile-statistics {
-    padding: 1rem;
-  }
 }
