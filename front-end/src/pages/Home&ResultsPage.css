@@ -35,6 +35,11 @@
   text-align: center;
 }
 
+.home-search-area {
+  flex: 1;
+  min-width: 0;
+}
+
 .home-search {
   flex: 1;
   display: flex;

@@ -78,6 +78,7 @@ function HomePage() {
     <main className="homepage home-with-search">
       <header className="home-header">
         <img src="https://picsum.photos/340/180" className="logo" />
+        <div className="home-search-area">
         <form className="home-search" onSubmit={handleSearch}>
         <label className="home-search-label" htmlFor="home-search-input">
         </label>
@@ -98,6 +99,7 @@ function HomePage() {
       <p className="home-search-hint">
         Search by a hotel's location (e.g. state, city, country), its name, its address, or a combination of the previous.
       </p>
+      </div>
     </header>
 
       {search.query && (
