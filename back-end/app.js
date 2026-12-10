@@ -658,6 +658,9 @@ app.post(
         checkInTime: req.body.checkInTime || '',
         checkOutTime: req.body.checkOutTime || '',
         description: req.body.description || '',
+        confirmationNumber: req.body.confirmationNumber || '',
+        pricePaid: req.body.pricePaid || 0,
+        roomType: req.body.roomType || '',
       }).save();
 
       return res.status(200).json(newBooking.toClient());
@@ -699,6 +702,9 @@ app.post(
       booking.checkOut = checkOut;
       booking.checkInTime = checkInTime;
       booking.checkOutTime = checkOutTime;
+      if (req.body.confirmationNumber !== undefined) booking.confirmationNumber = req.body.confirmationNumber;
+      if (req.body.pricePaid !== undefined) booking.pricePaid = Number(req.body.pricePaid) || 0;
+      if (req.body.roomType !== undefined) booking.roomType = req.body.roomType;
       await booking.save();
 
       return res.json(booking.toClient());
