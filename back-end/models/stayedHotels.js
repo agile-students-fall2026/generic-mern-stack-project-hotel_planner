@@ -12,6 +12,7 @@ const staySchema = new mongoose.Schema({
   name: { type: String, required: true },
   location: { type: String, default: '' },
   date: { type: String, required: true },
+  description: { type: String, default: '' },
 });
 
 staySchema.methods.toClient = function () {
@@ -22,6 +23,7 @@ staySchema.methods.toClient = function () {
     hotel: this.name,
     city: this.location,
     date: this.date,
+    description: this.description,
   };
 };
 

@@ -15,6 +15,12 @@ function HomePage() {
   const [search, setSearch] = useState({ query: "", requestId: 0 });
   const { toggleSaved, isSaved } = useSaved();
 
+  const sortedBookings = [...curBookings].sort((a, b) => {
+    if (!a.checkIn) return b.checkIn ? 1 : 0;
+    if (!b.checkIn) return -1;
+    return a.checkIn.localeCompare(b.checkIn);
+  });
+
   function handleSearch(event) {
     event.preventDefault();
     setSearch(({ requestId }) => ({ query: searchText.trim(), requestId: requestId + 1 }));
@@ -119,7 +125,7 @@ function HomePage() {
         ) : (
           <>
             <p>Current Bookings</p>
-            {curBookings.map((item) => (
+            {sortedBookings.map((item) => (
               <BookingCard
                 key={item.id}
                 checkIn={item.checkIn}

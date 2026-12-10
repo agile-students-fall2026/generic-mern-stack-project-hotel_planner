@@ -35,6 +35,7 @@ describe('Profile API', () => {
         username: 'testuser',
         hotelId: 'profile-test-1',
         name: 'Completed Hotel',
+        description: 'Quiet room',
         location: 'New York',
         checkOut: '2020-01-10',
       },
@@ -88,6 +89,28 @@ describe('Profile API', () => {
     });
 
     expect(stay).to.not.be.null;
+  });
+
+  it('keeps notes when manually archiving a booking', async () => {
+    await Bookings.updateOne(
+      { username: 'testuser', hotelId: 'profile-test-2' },
+      { description: 'Late check-in' },
+    );
+
+    const response = await agent.post(
+      '/api/bookings/profile-test-2/archive'
+    );
+
+    expect(response.status).to.equal(200);
+
+    const stays = await agent.get('/api/profile/stays');
+    expect(stays.status).to.equal(200);
+
+    const stay = stays.body.find(
+      (item) => item.hotelId === 'profile-test-2'
+    );
+
+    expect(stay.description).to.equal('Late check-in');
   });
 
   it('does not save future or undated bookings', async () => {
@@ -156,11 +179,12 @@ describe('Profile API', () => {
     );
 
     expect(stay).to.have.all.keys(
-      'id', 'user', 'hotelId', 'hotel', 'city', 'date'
+      'id', 'user', 'hotelId', 'hotel', 'city', 'date', 'description'
     );
 
     expect(stay.date).to.equal('2020-01-10');
     expect(stay.hotel).to.equal('Completed Hotel');
+    expect(stay.description).to.equal('Quiet room');
   });
 
   it('blocks access after logout', async () => {

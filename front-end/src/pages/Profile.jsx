@@ -11,6 +11,7 @@ function Profile() {
     const [user, setUser] = useState(null);
     const [stays, setStays] = useState([]);
     const [selectedYear, setSelectedYear] = useState("All");
+    const [filterText, setFilterText] = useState("");
     const [staysError, setStaysError] = useState("");
     const [removeError, setRemoveError] = useState("");
     const [removingStay, setRemovingStay] = useState(null);
@@ -159,13 +160,20 @@ function Profile() {
         ...new Set(stays.map((stay) => stay.date.slice(0, 4))),
     ].sort((a, b) => b - a);
 
-    const visibleStays = stays
+    const yearStays = stays
         .filter(
             (stay) =>
                 selectedYear === "All" ||
                 stay.date.startsWith(selectedYear)
         )
         .sort((a, b) => b.date.localeCompare(a.date));
+
+    const visibleStays = yearStays.filter((stay) =>
+        [stay.hotel, stay.city]
+            .join(" ")
+            .toLowerCase()
+            .includes(filterText.trim().toLowerCase())
+    );
 
     return (
         <div className="profile">
@@ -333,7 +341,7 @@ function Profile() {
                             {staysError
                                 ? "—"
                                 : String(
-                                      visibleStays.length
+                                      yearStays.length
                                   ).padStart(2, "0")}
                         </div>
                     </div>
@@ -382,6 +390,15 @@ function Profile() {
                     ))}
                 </div>
 
+                <input
+                    className="profile-stay-search"
+                    type="search"
+                    placeholder="Search by hotel or location"
+                    aria-label="Search past stays"
+                    value={filterText}
+                    onChange={(e) => setFilterText(e.target.value)}
+                />
+
                 {/* Past Hotel Stays */}
                 {removeError && <p role="alert">{removeError}</p>}
                 {staysError ? (
@@ -423,6 +440,11 @@ function Profile() {
                                     <span>
                                         {stay.city} · {stay.date}
                                     </span>
+                                    {stay.description && (
+                                        <p className="profile-stay-note">
+                                            {stay.description}
+                                        </p>
+                                    )}
                                 </div>
                                 <button type="button" onClick={() => removeStay(stay.id)} disabled={removingStay !== null} aria-label={`Remove ${stay.hotel} from history`}>
                                     Remove
