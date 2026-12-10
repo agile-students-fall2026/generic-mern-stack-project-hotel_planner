@@ -137,7 +137,7 @@ function HomePage() {
         <>
           <button
             type="button"
-            className="home-search-button"
+            className="back-button"
             onClick={() => {
               setSearchText("");
               setSearch({ query: "", requestId: 0 });
