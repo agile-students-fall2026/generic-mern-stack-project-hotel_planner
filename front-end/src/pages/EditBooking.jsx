@@ -29,6 +29,7 @@ function EditBooking(props) {
   }, [menuOpen]);
 
   const handleArchive = async () => {
+    if (!window.confirm("Archive this booking?")) return;
     setArchiving(true);
     setArchiveError("");
     try {

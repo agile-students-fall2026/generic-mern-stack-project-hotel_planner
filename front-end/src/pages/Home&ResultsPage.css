@@ -128,3 +128,9 @@
   color: #555;
   font-size: 0.875rem;
 }
+
+.home-search-hint {
+  margin-top: 0.25rem;
+  font-size: 0.75rem;
+  text-align: center;
+}

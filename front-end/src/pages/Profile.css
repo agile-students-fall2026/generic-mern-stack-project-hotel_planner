@@ -24,9 +24,8 @@
 .profile-header {
   background-color: white;
   border: 1px solid var(--profile-border);
-  border-radius: 16px;
+  border-radius: 8px;
   padding: 1.25rem;
-  box-shadow: 0 2px 8px rgba(36, 54, 75, 0.04);
 }
 
 .profile-header .profile-title {
@@ -194,9 +193,8 @@
 .profile-statistics {
   background-color: white;
   border: 1px solid var(--profile-border);
-  border-radius: 16px;
+  border-radius: 8px;
   padding: 1.25rem;
-  box-shadow: 0 2px 8px rgba(36, 54, 75, 0.04);
 }
 
 .profile-stats-summary {
@@ -308,6 +306,7 @@
 }
 
 .profile-stay-info {
+  flex: 1;
   display: flex;
   flex-direction: column;
   gap: 0.25rem;
@@ -395,4 +394,32 @@
   .profile-statistics {
     padding: 1rem;
   }
+}
+
+.profile-stay-search {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.65rem;
+  margin-bottom: 0.5rem;
+  border: 1px solid var(--profile-border);
+  border-radius: 6px;
+  font: inherit;
+  font-size: 0.875rem;
+}
+
+.profile-stay-item button {
+  flex-shrink: 0;
+  padding: 0.25rem 0.5rem;
+  background: white;
+  border: 1px solid var(--profile-border);
+  border-radius: 6px;
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+.profile-stay-info .profile-stay-note {
+  margin: 0.25rem 0 0;
+  font-size: 0.8rem;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
 }

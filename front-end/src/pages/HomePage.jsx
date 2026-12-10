@@ -15,6 +15,12 @@ function HomePage() {
   const [search, setSearch] = useState({ query: "", requestId: 0 });
   const { toggleSaved, isSaved } = useSaved();
 
+  const sortedBookings = [...curBookings].sort((a, b) => {
+    if (!a.checkIn) return b.checkIn ? 1 : 0;
+    if (!b.checkIn) return -1;
+    return a.checkIn.localeCompare(b.checkIn);
+  });
+
   function handleSearch(event) {
     event.preventDefault();
     setSearch(({ requestId }) => ({ query: searchText.trim(), requestId: requestId + 1 }));
@@ -46,6 +52,7 @@ function HomePage() {
     /*modify for data base later*/
   }
   const handleDelete = async (id) => {
+    if (!window.confirm("Delete this booking?")) return;
     try {
       await deleteBooking(id);
       handleGoBack();
@@ -88,6 +95,9 @@ function HomePage() {
           Search
         </button>
       </form>
+      <p className="home-search-hint">
+        Search by a hotel's location (e.g. state, city, country), its name, its address, or a combination of the previous.
+      </p>
     </header>
 
       {search.query && (
@@ -100,7 +110,7 @@ function HomePage() {
               setSearch({ query: "", requestId: 0 });
             }}
           >
-            ← Back
+            Back
           </button>
           <HotelSearchResults key={search.requestId} query={search.query} />
         </>
@@ -119,7 +129,7 @@ function HomePage() {
         ) : (
           <>
             <h2>Current Bookings</h2>
-            {curBookings.map((item) => (
+            {sortedBookings.map((item) => (
               <BookingCard
                 key={item.id}
                 checkIn={item.checkIn}

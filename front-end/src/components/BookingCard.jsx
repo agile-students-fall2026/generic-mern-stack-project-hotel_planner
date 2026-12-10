@@ -61,6 +61,7 @@ function BookingCard(props) {
             <span>{formatDate(props.checkOut) || "Not set"} {formatTime(props.checkOutTime)}</span>
           </div>
         </div>
+        {props.description && <p className="card-description">{props.description}</p>}
       </div>
     </article>
   );
