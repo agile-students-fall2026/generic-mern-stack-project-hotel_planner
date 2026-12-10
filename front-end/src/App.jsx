@@ -15,6 +15,7 @@ import SignUp from "./pages/SignUp";
 import SignIn from "./pages/SignIn";
 import ForgotPassword from "./pages/ForgotPassword";
 import ResetPassword from "./pages/ResetPassword";
+import SharedBooking from "./pages/SharedBooking";
 import { SavedContent } from "./shared_content/SavedContent";
 import { SavedCurrentBooking } from "./shared_content/SavedCurrentBookings";
 import Profile from "./pages/Profile";
@@ -67,7 +68,8 @@ const ProfileIcon = () => (
 
 function AppContent() {
   const { pathname } = useLocation();
-  const showNav = !hideNavOn.includes(pathname);
+  const showNav =
+  !hideNavOn.includes(pathname) && !pathname.startsWith("/shared/");
 
   return (
     <div className="phone-screen">
@@ -77,6 +79,7 @@ function AppContent() {
           <Route path="/signin" element={<SignIn />} />
           <Route path="/forgot-password" element={<ForgotPassword />} />
           <Route path="/reset-password" element={<ResetPassword />} />
+          <Route path="/shared/:token" element={<SharedBooking />} />
 
           <Route
             element={

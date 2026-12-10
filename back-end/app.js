@@ -765,6 +765,45 @@ app.delete('/api/bookings/:id', authenticateUser, async (req, res) => {
     return res.status(500).json({ error: 'delete error' });
   }
 });
+
+app.post('/api/bookings/:id/share', authenticateUser, async (req, res) => {
+  try {
+    const booking = await Bookings.findOne({
+      username: req.user.username,
+      hotelId: req.params.id,
+    }).exec();
+    if (!booking) return res.status(404).json({ error: 'did not find booking' });
+
+    if (!booking.shareToken) {
+      booking.shareToken = crypto.randomBytes(16).toString('hex');
+      await booking.save();
+    }
+    return res.json({ token: booking.shareToken });
+  } catch (err) {
+    console.error(err);
+    return res.status(500).json({ error: 'share error' });
+  }
+});
+
+app.get('/api/shared/:token', async (req, res) => {
+  try {
+    const booking = await Bookings.findOne({ shareToken: req.params.token }).exec();
+    if (!booking) return res.status(404).json({ error: 'link not found' });
+
+    return res.json({
+      name: booking.name,
+      location: booking.location,
+      checkIn: booking.checkIn,
+      checkOut: booking.checkOut,
+      checkInTime: booking.checkInTime,
+      checkOutTime: booking.checkOutTime,
+      roomType: booking.roomType,
+    });
+  } catch (err) {
+    console.error(err);
+    return res.status(500).json({ error: 'shared booking error' });
+  }
+});
 // ===== CURRENT BOOKINGS END =====
 
 function sendGooglePlacesError(res, error) {
