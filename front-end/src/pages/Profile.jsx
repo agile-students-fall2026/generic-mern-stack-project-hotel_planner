@@ -202,7 +202,7 @@ function Profile() {
                             onClick={handleEdit}
                             disabled={!user}
                         >
-                            <span aria-hidden="true">✎</span>
+
                             Edit Profile
                         </button>
                     </>
@@ -339,7 +339,7 @@ function Profile() {
 
                         <div className="profile-stays-count">
                             {staysError
-                                ? "—"
+                                ? "-"
                                 : String(
                                       yearStays.length
                                   ).padStart(2, "0")}
@@ -438,7 +438,7 @@ function Profile() {
                                 <div className="profile-stay-info">
                                     <strong>{stay.hotel}</strong>
                                     <span>
-                                        {stay.city} · {stay.date}
+                                        {stay.city}, {stay.date}
                                     </span>
                                     {stay.description && (
                                         <p className="profile-stay-note">
@@ -482,7 +482,7 @@ function Profile() {
                         className="profile-chevron"
                         aria-hidden="true"
                     >
-                        ›
+
                     </span>
                 </button>
 
