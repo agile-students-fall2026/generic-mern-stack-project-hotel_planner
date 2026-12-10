@@ -14,6 +14,7 @@ const bookingSchema = new mongoose.Schema({
   confirmationNumber: { type: String, default: '' },
   pricePaid: { type: Number, default: 0 },
   roomType: { type: String, default: '' },
+  shareToken: { type: String, unique: true, sparse: true },
 });
 
 bookingSchema.index({ username: 1, hotelId: 1 }, { unique: true });

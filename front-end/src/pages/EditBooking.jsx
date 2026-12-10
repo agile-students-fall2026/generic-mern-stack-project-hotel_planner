@@ -46,6 +46,24 @@ function EditBooking(props) {
     }
   };
 
+  const handleShare = async () => {
+    try {
+      const res = await fetch(`/api/bookings/${props.id}/share`, {method : "POST"});
+      if (!res.ok) throw new Error();
+      const { token } = await res.json();
+      const url = `${window.location.origin}/shared/${token}`;
+
+      if (navigator.share) {
+        await navigator.share({ title: props.name, url });
+      } else {
+        await navigator.clipboard.writeText(url);
+        alert("Link copied!");
+      }
+    } catch {
+      alert("Couldn't create share link.");
+    }
+  };
+
   return (
     <div className="edit-page-wrapper">
       <div id="edit-card-container">
@@ -205,33 +223,28 @@ function EditBooking(props) {
           </div>
         </article>
       </div>
+      
+      {isEditing &&(
+      <div id="edit-card-actions-container">
+        <button
+          className="EditSaved-Btn"
+          onClick={async () => {
+            setSaveError("");
+            const saved = await props.onSave(props.id, draft, checkInDraft, checkOutDraft, checkInTimeDraft, checkOutTimeDraft, confirmationDraft, priceDraft, roomDraft);
+            if (saved) {
+              setIsEditing(false);
+            } else {
+              setSaveError("Couldn't save changes. Please try again.");
+            }
+          }}
+        >
+          Save Changes
+        </button>
+      </div>)}
 
-      {isEditing && (
+      {!isEditing &&(
         <div id="edit-card-actions-container">
-          <button
-            className="EditSaved-Btn"
-            onClick={async () => {
-              setSaveError("");
-              const saved = await props.onSave(
-                props.id,
-                draft,
-                checkInDraft,
-                checkOutDraft,
-                checkInTimeDraft,
-                checkOutTimeDraft,
-                confirmationDraft,
-                priceDraft,
-                roomDraft,
-              );
-              if (saved) {
-                setIsEditing(false);
-              } else {
-                setSaveError("Couldn't save changes. Please try again.");
-              }
-            }}
-          >
-            Save Changes
-          </button>
+          <button className="EditSaved-Btn" onClick={ handleShare} > Share Booking </button>
         </div>
       )}
       {saveError && <p role="alert">{saveError}</p>}
