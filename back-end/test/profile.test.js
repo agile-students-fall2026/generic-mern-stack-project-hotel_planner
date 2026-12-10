@@ -21,12 +21,10 @@ describe('Profile API', () => {
 
     agent = request.agent(app);
 
-    const login = await agent
-      .post('/api/auth/login')
-      .send({
-        email: 'test@hotelplanner.com',
-        password: 'password123',
-      });
+    const login = await agent.post('/api/auth/login').send({
+      email: 'test@hotelplanner.com',
+      password: 'password123',
+    });
 
     expect(login.status).to.equal(200);
 
@@ -70,8 +68,7 @@ describe('Profile API', () => {
   });
 
   it('returns 401 without authentication', async () => {
-    const response = await request.execute(app)
-      .get('/api/profile/stays');
+    const response = await request.execute(app).get('/api/profile/stays');
 
     expect(response.status).to.equal(401);
   });
@@ -80,8 +77,9 @@ describe('Profile API', () => {
     const response = await agent.get('/api/profile/stays');
 
     expect(response.status).to.equal(200);
-    expect(response.body.map((stay) => stay.hotelId))
-      .to.include('profile-test-1');
+    expect(response.body.map((stay) => stay.hotelId)).to.include(
+      'profile-test-1',
+    );
 
     const stay = await StayedHotel.findOne({
       username: 'testuser',
@@ -97,18 +95,14 @@ describe('Profile API', () => {
       { description: 'Late check-in' },
     );
 
-    const response = await agent.post(
-      '/api/bookings/profile-test-2/archive'
-    );
+    const response = await agent.post('/api/bookings/profile-test-2/archive');
 
     expect(response.status).to.equal(200);
 
     const stays = await agent.get('/api/profile/stays');
     expect(stays.status).to.equal(200);
 
-    const stay = stays.body.find(
-      (item) => item.hotelId === 'profile-test-2'
-    );
+    const stay = stays.body.find((item) => item.hotelId === 'profile-test-2');
 
     expect(stay.description).to.equal('Late check-in');
   });
@@ -175,11 +169,17 @@ describe('Profile API', () => {
     expect(response.status).to.equal(200);
 
     const stay = response.body.find(
-      (item) => item.hotelId === 'profile-test-1'
+      (item) => item.hotelId === 'profile-test-1',
     );
 
     expect(stay).to.have.all.keys(
-      'id', 'user', 'hotelId', 'hotel', 'city', 'date', 'description'
+      'id',
+      'user',
+      'hotelId',
+      'hotel',
+      'city',
+      'date',
+      'description',
     );
 
     expect(stay.date).to.equal('2020-01-10');
@@ -195,8 +195,6 @@ describe('Profile API', () => {
     expect(response.status).to.equal(401);
   });
 });
-
-
 
 describe('Profile Update API', () => {
   let agent;
@@ -215,22 +213,18 @@ describe('Profile Update API', () => {
   beforeEach(async () => {
     agent = request.agent(app);
 
-    const signup = await agent
-      .post('/api/auth/signup')
-      .send({
-        username: originalUsername,
-        email: originalEmail,
-        password: 'password123',
-      });
+    const signup = await agent.post('/api/auth/signup').send({
+      username: originalUsername,
+      email: originalEmail,
+      password: 'password123',
+    });
 
     expect(signup.status).to.equal(201);
 
-    const login = await agent
-      .post('/api/auth/login')
-      .send({
-        email: originalEmail,
-        password: 'password123',
-      });
+    const login = await agent.post('/api/auth/login').send({
+      email: originalEmail,
+      password: 'password123',
+    });
 
     expect(login.status).to.equal(200);
   });
@@ -251,27 +245,23 @@ describe('Profile Update API', () => {
   });
 
   it('updates username and email successfully', async () => {
-    const response = await agent
-      .patch('/api/profile')
-      .send(validUpdate);
+    const response = await agent.patch('/api/profile').send(validUpdate);
 
     expect(response.status).to.equal(200);
-    expect(response.body.user.username)
-      .to.equal(updatedUsername);
-    expect(response.body.user.email)
-      .to.equal(updatedEmail);
+    expect(response.body.user.username).to.equal(updatedUsername);
+    expect(response.body.user.email).to.equal(updatedEmail);
 
     const user = await User.findOne({
       username: updatedUsername,
     });
 
     expect(user.email).to.equal(updatedEmail);
-    expect(response.body.user)
-      .to.not.have.property('passwordHash');
+    expect(response.body.user).to.not.have.property('passwordHash');
   });
 
   it('rejects unauthenticated profile updates', async () => {
-    const response = await request.execute(app)
+    const response = await request
+      .execute(app)
       .patch('/api/profile')
       .send(validUpdate);
 
@@ -279,142 +269,114 @@ describe('Profile Update API', () => {
   });
 
   it('rejects an invalid email', async () => {
-    const response = await agent
-      .patch('/api/profile')
-      .send({
-        ...validUpdate,
-        email: 'invalid-email',
-      });
+    const response = await agent.patch('/api/profile').send({
+      ...validUpdate,
+      email: 'invalid-email',
+    });
 
     expect(response.status).to.equal(400);
   });
 
   it('rejects an empty username', async () => {
-    const response = await agent
-      .patch('/api/profile')
-      .send({
-        ...validUpdate,
-        username: '',
-      });
+    const response = await agent.patch('/api/profile').send({
+      ...validUpdate,
+      username: '',
+    });
 
     expect(response.status).to.equal(400);
   });
 
   it('rejects an incorrect current password', async () => {
-    const response = await agent
-      .patch('/api/profile')
-      .send({
-        ...validUpdate,
-        currentPassword: 'wrong-password',
-      });
+    const response = await agent.patch('/api/profile').send({
+      ...validUpdate,
+      currentPassword: 'wrong-password',
+    });
 
     expect(response.status).to.equal(401);
   });
 
   it('rejects a duplicate username', async () => {
-    const response = await agent
-      .patch('/api/profile')
-      .send({
-        ...validUpdate,
-        username: 'testuser',
-      });
+    const response = await agent.patch('/api/profile').send({
+      ...validUpdate,
+      username: 'testuser',
+    });
 
     expect(response.status).to.equal(400);
   });
 
   it('rejects a duplicate email', async () => {
-    const response = await agent
-      .patch('/api/profile')
-      .send({
-        ...validUpdate,
-        email: 'test@hotelplanner.com',
-      });
+    const response = await agent.patch('/api/profile').send({
+      ...validUpdate,
+      email: 'test@hotelplanner.com',
+    });
 
     expect(response.status).to.equal(400);
   });
 
   it('returns updated information after saving', async () => {
-    const update = await agent
-      .patch('/api/profile')
-      .send(validUpdate);
+    const update = await agent.patch('/api/profile').send(validUpdate);
 
     expect(update.status).to.equal(200);
 
     const response = await agent.get('/api/auth/me');
 
     expect(response.status).to.equal(200);
-    expect(response.body.user.username)
-      .to.equal(updatedUsername);
-    expect(response.body.user.email)
-      .to.equal(updatedEmail);
+    expect(response.body.user.username).to.equal(updatedUsername);
+    expect(response.body.user.email).to.equal(updatedEmail);
   });
 
   it('allows login with the updated email', async () => {
-    const update = await agent
-      .patch('/api/profile')
-      .send(validUpdate);
+    const update = await agent.patch('/api/profile').send(validUpdate);
 
     expect(update.status).to.equal(200);
 
     await agent.post('/api/auth/logout');
 
-    const oldLogin = await agent
-      .post('/api/auth/login')
-      .send({
-        email: originalEmail,
-        password: 'password123',
-      });
+    const oldLogin = await agent.post('/api/auth/login').send({
+      email: originalEmail,
+      password: 'password123',
+    });
 
     expect(oldLogin.status).to.equal(401);
 
-    const newLogin = await agent
-      .post('/api/auth/login')
-      .send({
-        email: updatedEmail,
-        password: 'password123',
-      });
+    const newLogin = await agent.post('/api/auth/login').send({
+      email: updatedEmail,
+      password: 'password123',
+    });
 
     expect(newLogin.status).to.equal(200);
   });
 
   it('allows users to change their password', async () => {
-    const response = await agent
-      .patch('/api/profile')
-      .send({
-        ...validUpdate,
-        newPassword: 'newpassword123',
-      });
+    const response = await agent.patch('/api/profile').send({
+      ...validUpdate,
+      newPassword: 'newpassword123',
+    });
 
     expect(response.status).to.equal(200);
 
     await agent.post('/api/auth/logout');
 
-    const oldLogin = await agent
-      .post('/api/auth/login')
-      .send({
-        email: updatedEmail,
-        password: 'password123',
-      });
+    const oldLogin = await agent.post('/api/auth/login').send({
+      email: updatedEmail,
+      password: 'password123',
+    });
 
     expect(oldLogin.status).to.equal(401);
 
-    const newLogin = await agent
-      .post('/api/auth/login')
-      .send({
-        email: updatedEmail,
-        password: 'newpassword123',
-      });
+    const newLogin = await agent.post('/api/auth/login').send({
+      email: updatedEmail,
+      password: 'newpassword123',
+    });
 
     expect(newLogin.status).to.equal(200);
   });
 
   it('rejects a short new password', async () => {
-    const response = await agent
-      .patch('/api/profile')
-      .send({
-        ...validUpdate,
-        newPassword: '123',
-      });
+    const response = await agent.patch('/api/profile').send({
+      ...validUpdate,
+      newPassword: '123',
+    });
 
     expect(response.status).to.equal(400);
   });
@@ -441,17 +403,11 @@ describe('Profile Update API', () => {
       date: '2020-01-10',
     });
 
-    const response = await agent
-      .patch('/api/profile')
-      .send(validUpdate);
+    const response = await agent.patch('/api/profile').send(validUpdate);
 
     expect(response.status).to.equal(200);
 
-    for (const Model of [
-      SavedHotel,
-      Bookings,
-      StayedHotel,
-    ]) {
+    for (const Model of [SavedHotel, Bookings, StayedHotel]) {
       const updated = await Model.countDocuments({
         username: updatedUsername,
       });
@@ -466,36 +422,35 @@ describe('Profile Update API', () => {
 
     const saved = await agent.get('/api/saved');
     expect(saved.status).to.equal(200);
-    expect(saved.body.map((hotel) => hotel.id))
-      .to.include('profile-edit-hotel');
+    expect(saved.body.map((hotel) => hotel.id)).to.include(
+      'profile-edit-hotel',
+    );
 
     const bookings = await agent.get('/api/bookings');
     expect(bookings.status).to.equal(200);
-    expect(bookings.body.map((hotel) => hotel.id))
-      .to.include('profile-edit-booking');
+    expect(bookings.body.map((hotel) => hotel.id)).to.include(
+      'profile-edit-booking',
+    );
 
     const stays = await agent.get('/api/profile/stays');
     expect(stays.status).to.equal(200);
-    expect(stays.body.map((hotel) => hotel.hotelId))
-      .to.include('profile-edit-stay');
+    expect(stays.body.map((hotel) => hotel.hotelId)).to.include(
+      'profile-edit-stay',
+    );
   });
 
   it('invalidates the old session after profile update', async () => {
     const oldAgent = request.agent(app);
 
     try {
-      const login = await oldAgent
-        .post('/api/auth/login')
-        .send({
-          email: originalEmail,
-          password: 'password123',
-        });
+      const login = await oldAgent.post('/api/auth/login').send({
+        email: originalEmail,
+        password: 'password123',
+      });
 
       expect(login.status).to.equal(200);
 
-      const update = await agent
-        .patch('/api/profile')
-        .send(validUpdate);
+      const update = await agent.patch('/api/profile').send(validUpdate);
 
       expect(update.status).to.equal(200);
 
