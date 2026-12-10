@@ -19,7 +19,27 @@ const formatTime = (timeString) => {
   });
 };
 
+const upcomingText = (checkIn) => {
+  if (!checkIn) return "";
+
+  const today = new Date();
+  const todayDate = Date.UTC(
+    today.getFullYear(),
+    today.getMonth(),
+    today.getDate()
+  );
+
+  const days = (Date.parse(checkIn) - todayDate) / 86400000;
+
+  if (days === 0) return "Check-in today";
+  if (days === 1) return "Coming up tomorrow";
+  if (days > 1) return `Coming up in ${days} days`;
+
+  return "";
+};
+
 function BookingCard(props) {
+  const upcoming = upcomingText(props.checkIn);
   return (
     <article className="card card-no-image">
       <div className="card-info">
@@ -30,6 +50,9 @@ function BookingCard(props) {
         <div className="card-meta">
           {props.location && <span>{props.location}</span>}
         </div>
+        {upcoming && (
+          <div className="card-meta">{upcoming}</div>
+        )}
         <div><strong>Check in:</strong> {formatDate(props.checkIn) || "Not set"} {formatTime(props.checkInTime)}</div>
         <div><strong>Check out:</strong> {formatDate(props.checkOut) || "Not set"} {formatTime(props.checkOutTime)}</div>
         {props.description && <p className="card-description">{props.description}</p>}

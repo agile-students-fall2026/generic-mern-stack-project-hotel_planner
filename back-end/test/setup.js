@@ -1,4 +1,3 @@
-
 // Starts an isolated MongoDB replica set for tests.
 import mongoose from 'mongoose';
 import bcrypt from 'bcrypt';
@@ -13,8 +12,7 @@ export const mochaHooks = {
     this.timeout(120000);
 
     process.env.NODE_ENV = 'test';
-    process.env.JWT_SECRET =
-      process.env.JWT_SECRET || 'test-secret';
+    process.env.JWT_SECRET = process.env.JWT_SECRET || 'test-secret';
 
     mongoServer = await MongoMemoryReplSet.create({
       replSet: { count: 1 },
