@@ -50,6 +50,7 @@ function Saved() {
     /*modify for data base later*/
   }
   const handleDelete = async (id) => {
+    if (!window.confirm("Delete this saved hotel?")) return;
     try {
       await removeSaved(id);
       handleGoBack();

@@ -73,6 +73,7 @@ export function SavedCurrentBooking({ children }) {
     }
     try {
       if (isBookingSaved(hotel.id)) {
+        if (!window.confirm("Remove this booking?")) return;
         await deleteBooking(hotel.id);
       } else {
         await addBooking(hotel);
