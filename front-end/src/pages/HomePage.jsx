@@ -51,6 +51,7 @@ function HomePage() {
     /*modify for data base later*/
   }
   const handleDelete = async (id) => {
+    if (!window.confirm("Delete this booking?")) return;
     try {
       await deleteBooking(id);
       handleGoBack();
@@ -90,6 +91,9 @@ function HomePage() {
         value={searchText}
         onChange={(event) => setSearchText(event.target.value)}
       />
+      <p className="home-search-hint">
+        Search by a hotel's location (e.g. state, city, country), its name, its address, or a combination of the previous.
+      </p>
 
       <button className="home-search-button" type="submit">
         Search
@@ -106,7 +110,7 @@ function HomePage() {
               setSearch({ query: "", requestId: 0 });
             }}
           >
-            ← Back
+            Back
           </button>
           <HotelSearchResults key={search.requestId} query={search.query} />
         </>
