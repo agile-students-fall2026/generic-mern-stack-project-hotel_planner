@@ -68,6 +68,19 @@ function Saved() {
     });
   };
 
+  const handleExport = () => {
+    const hotels = savedItems.map(({ id, name, location, date, description }) => ({
+      id, name, location, date, description,
+    }));
+    const file = new Blob([JSON.stringify(hotels, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(file);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "saved-hotels.json";
+    link.click();
+    URL.revokeObjectURL(url);
+  };
+
   if (currentView === "noEdit") {
     return (
       <div className="page-wrapper">
@@ -91,6 +104,9 @@ function Saved() {
         </header>
 
         <h2>Saved Hotels</h2>
+        <button type="button" onClick={handleExport} disabled={loading || !!error || savedItems.length === 0}>
+          Export JSON
+        </button>
 
         {loading ? (
           <p>Loading...</p>
