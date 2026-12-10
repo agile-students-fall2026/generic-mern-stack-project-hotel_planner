@@ -90,13 +90,17 @@ function HotelDetails() {
     return (
       <main className="hotel-details-page">
         <header className="hotel-details-header">
-          <Link to="/" className="hotel-back">← Back</Link>
+          <Link to="/" className="back-button">
+            Back
+          </Link>
           <h1>Hotel Details</h1>
         </header>
         <section className="hotel-information">
           <h2>{hotel.name}</h2>
           {hotel.location && <p className="hotel-location">{hotel.location}</p>}
-          {hotel.googleMapsUri && <a href={hotel.googleMapsUri}>View on Google Maps</a>}
+          {hotel.googleMapsUri && (
+            <a href={hotel.googleMapsUri}>View on Google Maps</a>
+          )}
           <GoogleMapsAttribution attributions={hotel.attributions} />
           <button
             className={`hotel-save-button ${saved ? "is-saved" : ""}`}
@@ -122,8 +126,8 @@ function HotelDetails() {
   return (
     <main className="hotel-details-page">
       <header className="hotel-details-header">
-        <Link to="/" className="hotel-back">
-          ← Back
+        <Link to="/" className="back-button">
+          Back
         </Link>
         <h1>Hotel Details</h1>
       </header>

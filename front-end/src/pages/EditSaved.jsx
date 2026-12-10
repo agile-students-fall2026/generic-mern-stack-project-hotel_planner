@@ -41,7 +41,11 @@ function EditSaved(props) {
             <div className="edit-card-image">
               <ImageSwipe images={images} alt={props.name || ""} />
             </div>
-            <button id="EditSaved-BackBtn" onClick={props.goBack}>
+            <button
+              id="EditSaved-BackBtn"
+              className="back-button"
+              onClick={props.goBack}
+            >
               Back
             </button>
           </div>

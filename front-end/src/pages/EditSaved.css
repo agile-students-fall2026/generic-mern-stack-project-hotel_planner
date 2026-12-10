@@ -39,17 +39,6 @@
   position: absolute;
   top: 0.5rem;
   right: 0.5rem;
-  padding: 0.25rem 0.75rem;
-  font-size: 0.875rem;
-  background-color: rgba(255, 255, 255, 0.9);
-  border: 1px solid #ddd;
-  border-radius: 6px;
-  cursor: pointer;
-}
-
-#EditSaved-BackBtn:hover {
-  background-color: #fff;
-  border-color: #aaa;
 }
 
 #EditSaved-BackBtn:focus-visible {
@@ -130,6 +119,7 @@
   background-color: #b0b0b0;
   transform: scale(0.98);
 }
+
 .edit-date-input {
   border: none;
 }
@@ -145,13 +135,15 @@
 
 .edit-booking-header {
   display: flex;
-  justify-content: flex-end;
+  justify-content: space-between;
+  align-items: center;
   padding: 0.5rem 0.5rem 0;
 }
 
 .edit-booking-header #EditSaved-BackBtn {
   position: static;
 }
+
 .edit-photo-list {
   display: flex;
   flex-wrap: wrap;
@@ -182,18 +174,11 @@
   flex: 1;
 }
 
-.edit-booking-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
 .edit-menu {
   position: relative;
 }
 
-.edit-menu-toggle,
-.edit-back-btn {
+.edit-menu-toggle {
   background: none;
   border: none;
   font-size: 1.5rem;
@@ -201,8 +186,7 @@
   padding: 0.25rem 0.5rem;
 }
 
-.edit-menu-toggle:hover,
-.edit-back-btn:hover {
+.edit-menu-toggle:hover {
   background: #f0f0f0;
 }
 
