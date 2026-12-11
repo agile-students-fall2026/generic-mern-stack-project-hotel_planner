@@ -25,7 +25,7 @@
 
 .edit-image-and-edit {
   position: relative;
-  flex: 3;
+  flex: 1;
   min-height: 0;
 }
 
@@ -39,17 +39,6 @@
   position: absolute;
   top: 0.5rem;
   right: 0.5rem;
-  padding: 0.25rem 0.75rem;
-  font-size: 0.875rem;
-  background-color: rgba(255, 255, 255, 0.9);
-  border: 1px solid #ddd;
-  border-radius: 6px;
-  cursor: pointer;
-}
-
-#EditSaved-BackBtn:hover {
-  background-color: #fff;
-  border-color: #aaa;
 }
 
 #EditSaved-BackBtn:focus-visible {
@@ -130,6 +119,7 @@
   background-color: #b0b0b0;
   transform: scale(0.98);
 }
+
 .edit-date-input {
   border: none;
 }
@@ -145,13 +135,15 @@
 
 .edit-booking-header {
   display: flex;
-  justify-content: flex-end;
+  justify-content: space-between;
+  align-items: center;
   padding: 0.5rem 0.5rem 0;
 }
 
 .edit-booking-header #EditSaved-BackBtn {
   position: static;
 }
+
 .edit-photo-list {
   display: flex;
   flex-wrap: wrap;
@@ -163,4 +155,73 @@
   width: 3.5rem;
   height: 3.5rem;
   object-fit: cover;
+}
+
+.edit-saved-page {
+  height: 100%;
+  box-sizing: border-box;
+}
+
+.edit-saved-page #edit-card-container {
+  margin-top: 0;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+}
+
+.edit-saved-page .edit-card {
+  aspect-ratio: auto;
+  flex: 1;
+}
+
+.edit-menu {
+  position: relative;
+}
+
+.edit-menu-toggle {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  padding: 0.25rem 0.5rem;
+}
+
+.edit-menu-toggle:hover {
+  background: #f0f0f0;
+}
+
+.edit-menu-list {
+  position: absolute;
+  right: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  white-space: nowrap;
+}
+
+.edit-menu-list button {
+  width: 100%;
+  padding: 0.5rem 1rem;
+  text-align: left;
+  background: none;
+  border: none;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.edit-menu-list button:hover {
+  background: #f5f5f5;
+}
+
+.edit-menu-danger {
+  color: #c0392b;
+}
+
+.edit-description-label {
+  display: block;
+  margin-top: 0.6rem;
+  margin-bottom: 0.15rem;
 }

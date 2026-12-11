@@ -1,4 +1,3 @@
-
 /* Hotel Details Page */
 
 .hotel-details-page {
@@ -23,20 +22,6 @@
   font-size: 20px;
   font-weight: 600;
   margin: 0;
-}
-
-.hotel-details-page .hotel-back {
-  display: inline-block;
-  padding: 8px 12px;
-  background-color: lightgray;
-  border-radius: var(--input-radius, 8px);
-  color: #222;
-  text-decoration: none;
-  font-size: 14px;
-}
-
-.hotel-details-page .hotel-back:hover {
-  background-color: #c5c5c5;
 }
 
 /* Main Hotel Image */
@@ -132,7 +117,7 @@
 
 /* Keyboard Accessibility */
 
-.hotel-details-page .hotel-back:focus-visible,
+.hotel-details-page .back-button:focus-visible,
 .hotel-details-page .hotel-save-button:focus-visible {
   outline: 2px solid #2563eb;
   outline-offset: 3px;

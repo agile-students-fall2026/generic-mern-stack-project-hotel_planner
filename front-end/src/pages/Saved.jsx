@@ -14,12 +14,23 @@ function Saved() {
   const { toggleBookingSaved, isBookingSaved } = useCurBookings();
 
   const [filterText, setFilterText] = useState("");
-  const visibleItems = savedItems.filter((item) =>
-    [item.name, item.location, item.date, item.description]
+  const [statusFilter, setStatusFilter] = useState("all");
+
+  const visibleItems = savedItems.filter((item) => {
+    const hotelText = [item.name, item.location, item.date, item.description]
       .join(" ")
-      .toLowerCase()
-      .includes(filterText.toLowerCase()),
-  );
+      .toLowerCase();
+    const matchesSearch = hotelText.includes(filterText.toLowerCase());
+
+    let matchesStatus = true;
+    if (statusFilter === "been") {
+      matchesStatus = item.visited === true;
+    } else if (statusFilter === "want") {
+      matchesStatus = item.visited !== true;
+    }
+
+    return matchesSearch && matchesStatus;
+  });
 
   const [currentView, setCurrentView] = useState("noEdit");
 
@@ -38,9 +49,9 @@ function Saved() {
   {
     /*modify for data base later*/
   }
-  const handleSave = async (id, newDescription, newImages) => {
+  const handleSave = async (id, newDescription, newImages, visited) => {
     try {
-      await updateDescription(id, newDescription, newImages);
+      await updateDescription(id, newDescription, newImages, visited);
       handleGoBack();
     } catch (err) {
       console.error(err.message);
@@ -109,6 +120,15 @@ function Saved() {
               value={filterText}
               onChange={(e) => setFilterText(e.target.value)}
             />
+            <select
+              className="saved-filter-input"
+              value={statusFilter}
+              onChange={(e) => setStatusFilter(e.target.value)}
+            >
+              <option value="all">All hotels</option>
+              <option value="want">Want to go</option>
+              <option value="been">Visited</option>
+            </select>
           </div>
         </header>
 

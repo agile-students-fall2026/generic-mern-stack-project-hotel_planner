@@ -35,3 +35,18 @@
   border-bottom-left-radius: var(--border-radius, 8px);
   border-bottom-right-radius: var(--border-radius, 8px);
 }
+.back-button {
+  display: inline-block;
+  padding: 6px 12px;
+  background: #eee;
+  color: #222;
+  border: 1px solid #999;
+  border-radius: 0;
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.back-button:hover {
+  background: #ddd;
+}

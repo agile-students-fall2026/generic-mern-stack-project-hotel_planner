@@ -9,15 +9,25 @@ function EditSaved(props) {
   const [uploadError, setUploadError] = useState("");
   const { savedItems } = useSaved();
 
-  const current = savedItems.find((item) => String(item.id) === String(props.id));
+  const current = savedItems.find(
+    (item) => String(item.id) === String(props.id),
+  );
   const [images, setImages] = useState(current?.imageSrc || []);
+
+  let startsVisited = false;
+  if (current && current.visited === true) {
+    startsVisited = true;
+  }
+  const [visitedDraft, setVisitedDraft] = useState(startsVisited);
 
   const handleUpload = async (e) => {
     setUploadError("");
     try {
       const room = 5 - images.length;
       const files = [...e.target.files].slice(0, room);
-      const newImages = await Promise.all(files.map((file) => compressImage(file)));
+      const newImages = await Promise.all(
+        files.map((file) => compressImage(file)),
+      );
       setImages((prev) => [...prev, ...newImages].slice(0, 5));
     } catch (err) {
       setUploadError("Couldn't read one of the photos");
@@ -30,14 +40,18 @@ function EditSaved(props) {
   };
 
   return (
-    <div className="edit-page-wrapper">
+    <div className="edit-page-wrapper edit-saved-page">
       <div id="edit-card-container">
         <article className="edit-card">
           <div className="edit-image-and-edit">
             <div className="edit-card-image">
               <ImageSwipe images={images} alt={props.name || ""} />
             </div>
-            <button id="EditSaved-BackBtn" onClick={props.goBack}>
+            <button
+              id="EditSaved-BackBtn"
+              className="back-button"
+              onClick={props.goBack}
+            >
               Back
             </button>
           </div>
@@ -48,11 +62,16 @@ function EditSaved(props) {
               {props.location && <span>{props.location}</span>}
               {props.date && <span>{props.date}</span>}
             </div>
-            <textarea
-              className="edit-card-textarea"
-              value={draft}
-              onChange={(e) => setDraft(e.target.value)}
-            />
+            <label>
+              Status:{" "}
+              <select
+                value={visitedDraft ? "visited" : "want"}
+                onChange={(e) => setVisitedDraft(e.target.value === "visited")}
+              >
+                <option value="want">Want to go</option>
+                <option value="visited">Visited</option>
+              </select>
+            </label>
             <label>
               Add photos ({images.length}/5):
               <input
@@ -63,6 +82,12 @@ function EditSaved(props) {
                 onChange={handleUpload}
               />
             </label>
+            <p className="edit-description-label">Description:</p>
+            <textarea
+              className="edit-card-textarea"
+              value={draft}
+              onChange={(e) => setDraft(e.target.value)}
+            />
             {uploadError && <p className="error">{uploadError}</p>}
             {images.length > 0 && (
               <div className="edit-photo-list">
@@ -93,14 +118,11 @@ function EditSaved(props) {
         </button>
         <button
           className="EditSaved-Btn"
-          onClick={() => props.onSave(props.id, draft, images)}
+          onClick={() => props.onSave(props.id, draft, images, visitedDraft)}
         >
           Save Changes
         </button>
-        <button
-          className="EditSaved-Btn"
-          onClick={() => props.onBook()}
-        >
+        <button className="EditSaved-Btn" onClick={() => props.onBook()}>
           {props.isBooked ? "Remove from Bookings" : "Book Hotel"}
         </button>
       </div>

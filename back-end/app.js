@@ -262,6 +262,7 @@ app.post(
     .isString()
     .matches(/^data:image\/(jpeg|png|webp);base64,/)
     .withMessage('images must be jpeg, png or webp'),
+  body('visited').optional().isBoolean().withMessage('visited must be bool val'),
   validate,
   async (req, res) => {
     try {
@@ -276,6 +277,9 @@ app.post(
       hotel.description = req.body.description;
       if (req.body.imageSrc) {
         hotel.imageSrc = req.body.imageSrc;
+      }
+      if (req.body.visited !== undefined) {
+        hotel.visited = req.body.visited;
       }
       await hotel.save();
       return res.json(hotel.toClient());
@@ -658,6 +662,9 @@ app.post(
         checkInTime: req.body.checkInTime || '',
         checkOutTime: req.body.checkOutTime || '',
         description: req.body.description || '',
+        confirmationNumber: req.body.confirmationNumber || '',
+        pricePaid: req.body.pricePaid || 0,
+        roomType: req.body.roomType || '',
       }).save();
 
       return res.status(200).json(newBooking.toClient());
@@ -699,6 +706,9 @@ app.post(
       booking.checkOut = checkOut;
       booking.checkInTime = checkInTime;
       booking.checkOutTime = checkOutTime;
+      if (req.body.confirmationNumber !== undefined) booking.confirmationNumber = req.body.confirmationNumber;
+      if (req.body.pricePaid !== undefined) booking.pricePaid = Number(req.body.pricePaid) || 0;
+      if (req.body.roomType !== undefined) booking.roomType = req.body.roomType;
       await booking.save();
 
       return res.json(booking.toClient());
@@ -757,6 +767,45 @@ app.delete('/api/bookings/:id', authenticateUser, async (req, res) => {
   } catch (err) {
     console.error(err);
     return res.status(500).json({ error: 'delete error' });
+  }
+});
+
+app.post('/api/bookings/:id/share', authenticateUser, async (req, res) => {
+  try {
+    const booking = await Bookings.findOne({
+      username: req.user.username,
+      hotelId: req.params.id,
+    }).exec();
+    if (!booking) return res.status(404).json({ error: 'did not find booking' });
+
+    if (!booking.shareToken) {
+      booking.shareToken = crypto.randomBytes(16).toString('hex');
+      await booking.save();
+    }
+    return res.json({ token: booking.shareToken });
+  } catch (err) {
+    console.error(err);
+    return res.status(500).json({ error: 'share error' });
+  }
+});
+
+app.get('/api/shared/:token', async (req, res) => {
+  try {
+    const booking = await Bookings.findOne({ shareToken: req.params.token }).exec();
+    if (!booking) return res.status(404).json({ error: 'link not found' });
+
+    return res.json({
+      name: booking.name,
+      location: booking.location,
+      checkIn: booking.checkIn,
+      checkOut: booking.checkOut,
+      checkInTime: booking.checkInTime,
+      checkOutTime: booking.checkOutTime,
+      roomType: booking.roomType,
+    });
+  } catch (err) {
+    console.error(err);
+    return res.status(500).json({ error: 'shared booking error' });
   }
 });
 // ===== CURRENT BOOKINGS END =====
