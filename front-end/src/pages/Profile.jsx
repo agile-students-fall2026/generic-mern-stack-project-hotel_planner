@@ -48,7 +48,10 @@ function Profile() {
 
   function handleExport() {
     const data = stays.map(({ hotel, city, date, description }) => ({
-      hotel, city, date, description,
+      hotel,
+      city,
+      date,
+      description,
     }));
     const file = new Blob([JSON.stringify(data, null, 2)], {
       type: "application/json",
@@ -320,7 +323,11 @@ function Profile() {
           </div>
         </div>
 
-        <button type="button" onClick={handleExport} disabled={!!staysError || stays.length === 0}>
+        <button
+          type="button"
+          onClick={handleExport}
+          disabled={!!staysError || stays.length === 0}
+        >
           Export JSON
         </button>
 
