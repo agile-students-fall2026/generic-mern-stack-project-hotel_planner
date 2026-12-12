@@ -9,6 +9,10 @@ function HotelDetails() {
   const { id } = useParams();
 
   const [result, setResult] = useState(null);
+  const [checkIn, setCheckIn] = useState("");
+  const [checkOut, setCheckOut] = useState("");
+  const [checkInTime, setCheckInTime] = useState("");
+  const [checkOutTime, setCheckOutTime] = useState("");
 
   const { isSaved, toggleSaved } = useSaved();
   const { isBookingSaved, toggleBookingSaved } = useCurBookings();
@@ -78,13 +82,71 @@ function HotelDetails() {
       name: hotel.name,
       location: hotel.location,
       description: "",
-      checkIn: "",
-      checkOut: "",
+      checkIn,
+      checkOut,
+      checkInTime,
+      checkOutTime,
     });
   }
 
   const saved = isSaved(hotel.id);
   const bookingSaved = isBookingSaved(hotel.id);
+  const invalidDates = checkIn && checkOut && checkOut <= checkIn;
+
+  const bookingControls = (
+    <>
+      {!bookingSaved && (
+        <div className="hotel-booking-dates">
+          <div>
+            <label htmlFor="hotel-check-in">Check In</label>
+            <input
+              id="hotel-check-in"
+              type="date"
+              max={checkOut || undefined}
+              value={checkIn}
+              onChange={(e) => setCheckIn(e.target.value)}
+            />
+            <input
+              type="time"
+              aria-label="Check-in time"
+              value={checkInTime}
+              onChange={(e) => setCheckInTime(e.target.value)}
+            />
+          </div>
+
+          <div>
+            <label htmlFor="hotel-check-out">Check Out</label>
+            <input
+              id="hotel-check-out"
+              type="date"
+              min={checkIn || undefined}
+              value={checkOut}
+              onChange={(e) => setCheckOut(e.target.value)}
+            />
+            <input
+              type="time"
+              aria-label="Check-out time"
+              value={checkOutTime}
+              onChange={(e) => setCheckOutTime(e.target.value)}
+            />
+          </div>
+
+          {invalidDates && (
+            <p role="alert">Check-out must be after check-in.</p>
+          )}
+        </div>
+      )}
+
+      <button
+        className={`hotel-save-button ${bookingSaved ? "is-booked" : ""}`}
+        onClick={handleBookingSave}
+        type="button"
+        disabled={!bookingSaved && !!invalidDates}
+      >
+        {bookingSaved ? "✓ Booked — Click to Remove" : "♡ Book Hotel"}
+      </button>
+    </>
+  );
 
   if (hotel.source === "google") {
     return (
@@ -102,6 +164,7 @@ function HotelDetails() {
             <a href={hotel.googleMapsUri}>View on Google Maps</a>
           )}
           <GoogleMapsAttribution attributions={hotel.attributions} />
+
           <button
             className={`hotel-save-button ${saved ? "is-saved" : ""}`}
             onClick={handleSave}
@@ -111,13 +174,7 @@ function HotelDetails() {
             {saved ? "✓ Saved — Click to Remove" : "♡ Save Hotel"}
           </button>
 
-          <button
-            className={`hotel-save-button ${bookingSaved ? "is-booked" : ""}`}
-            onClick={handleBookingSave}
-            type="button"
-          >
-            {bookingSaved ? "✓ Booked — Click to Remove" : "♡ Book Hotel"}
-          </button>
+          {bookingControls}
         </section>
       </main>
     );
@@ -162,13 +219,7 @@ function HotelDetails() {
           {saved ? "✓ Saved — Click to Remove" : "♡ Save Hotel"}
         </button>
 
-        <button
-          className={`hotel-save-button ${bookingSaved ? "is-booked" : ""}`}
-          onClick={handleBookingSave}
-          type="button"
-        >
-          {bookingSaved ? "✓ Booked — Click to Remove" : "♡ Book Hotel"}
-        </button>
+        {bookingControls}
       </section>
     </main>
   );

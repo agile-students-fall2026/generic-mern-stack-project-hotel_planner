@@ -134,3 +134,41 @@
     height: 180px;
   }
 }
+
+.hotel-details-page .hotel-booking-dates {
+  display: grid;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.hotel-details-page .hotel-booking-dates > div {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.hotel-details-page .hotel-booking-dates label {
+  grid-column: 1 / -1;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.hotel-details-page .hotel-booking-dates input {
+  width: 100%;
+  min-width: 0;
+  padding: 10px;
+  box-sizing: border-box;
+  border: 1px solid #ccc;
+  border-radius: var(--input-radius, 8px);
+  font: inherit;
+}
+
+.hotel-details-page .hotel-booking-dates p {
+  color: #b91c1c;
+  font-size: 13px;
+}
+
+.hotel-details-page .hotel-save-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
